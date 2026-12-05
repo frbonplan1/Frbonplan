@@ -391,3 +391,5 @@ section { padding: 64px 0; }
 .home-contest { padding: 36px 0 28px; text-align: center; }
 .home-contest .contest-card { max-width: 720px; margin: 0 auto; padding: 30px 22px; }
 .home-contest .contest-card h1 { font-size: clamp(2rem, 8.5vw, 3.4rem); margin-bottom: 10px; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0; }
+.chips span { padding: 8px 14px; border-radius: 999px; background: var(--card); border: 1px solid var(--border); font-size: 0.9rem; font-weight: 600; }

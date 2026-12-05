@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Concours 1 500 membres — Frbonplan × promohacoo</title>
+<title>Concours 1 500 membres — Frbonplan</title>
 <meta name="description" content="Grand concours des 1 500 membres du canal Telegram Frbonplan : une paire ou une doudoune au choix à gagner. Conditions, tickets bonus acheteurs, règlement et tirage au sort.">
 <meta name="theme-color" content="#0b0f14">
 <meta name="color-scheme" content="dark">
@@ -18,7 +18,7 @@
 <meta property="og:url" content="https://frbonplan1.github.io/Frbonplan/concours.html">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="🎁 Concours 1 500 membres — Frbonplan">
-<meta name="twitter:description" content="Une paire ou une doudoune au choix à gagner dès 1 500 membres sur le canal Telegram Frbonplan (promohacoo).">
+<meta name="twitter:description" content="Une paire ou une doudoune au choix à gagner dès 1 500 membres sur le canal Telegram Frbonplan.">
 <meta name="twitter:image" content="https://frbonplan1.github.io/Frbonplan/unnamed.png">
 
 <link rel="icon" type="image/png" href="icon-192.png">
@@ -28,7 +28,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@700&display=swap">
-<link rel="stylesheet" href="style.css?v=2">
+<link rel="stylesheet" href="style.css?v=3">
 
 <!-- Google Analytics 4 -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-X63CVF6T6L"></script>
@@ -105,7 +105,7 @@
       <div id="stateBadge" class="state-badge"><i></i>Concours en cours</div>
       <div class="prize-emojis" aria-hidden="true">👟 🧥</div>
       <h1 class="contest-title">Gagne une <span class="gradient-text">paire</span> ou une <span class="gradient-text">doudoune</span></h1>
-      <p class="lede">Le grand concours des <b>1 500 membres</b> du canal Telegram promohacoo. <b>Gratuit</b>, inscription en 1 minute.</p>
+      <p class="lede">Le grand concours des <b>1 500 membres</b> du canal Telegram Frbonplan. <b>Gratuit</b>, inscription en 1 minute.</p>
 
       <div class="btn-row" id="heroButtons" style="justify-content:center;margin:22px 0 8px">
         <a class="btn btn-primary big-cta" href="#etapes">🎟️ JE PARTICIPE</a>
@@ -170,7 +170,7 @@
           <div class="big-num">1</div>
           <div class="big-body">
             <h3>Rejoins le canal Telegram</h3>
-            <p>Le canal des bons plans Hacoo : <b>promohacoo</b>.</p>
+            <p>Mon canal de bons plans Hacoo : <b>Frbonplan</b>.</p>
             <a class="btn btn-tg btn-block" data-link="channel" href="https://t.me/promohacoo" target="_blank" rel="noopener">✈️ Rejoindre le canal</a>
           </div>
         </div>
@@ -235,6 +235,8 @@
           <li>Seules les commandes passées via les liens frbonplan et retrouvées dans le tableau de bord Hacoo Affiliate Program (Order Records) sont validées.</li>
           <li>Le tirage a lieu <b>dès que le canal atteint 1 500 membres</b>. Il est pondéré par le nombre de tickets validés de chaque participant.</li>
           <li>Le gagnant est annoncé sur le canal Telegram et sur cette page. Il a <b>24 heures</b> pour me contacter en DM avec son choix (Paire ou Doudoune), sa taille et son mode de livraison.</li>
+          <li><b>Vérification du gagnant :</b> avant d'être annoncé, le gagnant tiré au sort est contrôlé : abonnement au canal Telegram, abonnement au TikTok frbonplan, preuve du partage (capture d'écran demandée) et commandes déclarées. Si une condition n'est pas remplie ou si une information est fausse, il est disqualifié et un nouveau tirage est fait.</li>
+          <li>Une seule participation par personne. Les inscriptions en double, les faux comptes et les pseudos qui ne correspondent pas au compte qui me contacte sont disqualifiés.</li>
           <li>L'envoi du lot est déclenché <b>uniquement après confirmation définitive des commandes</b> du gagnant.</li>
         </ol>
         <div class="delivery-opts">
@@ -243,20 +245,6 @@
         </div>
         <p style="font-size:0.84rem;margin:16px 0 0;color:var(--text-dim)">Concours organisé par Frbonplan, indépendamment de Hacoo, TikTok et Telegram, qui ne le parrainent pas et n'en sont pas responsables. Participation de base gratuite, sans obligation d'achat.</p>
       </details>
-    </div>
-  </section>
-
-  <!-- ================= CTA FINAL ================= -->
-  <section>
-    <div class="wrap">
-      <div class="final-cta reveal">
-        <h2>Une question sur ta participation ?</h2>
-        <p style="max-width:520px;margin:0 auto 22px">Écris-moi en DM sur Telegram, je réponds à tout le monde.</p>
-        <div class="btn-row">
-          <a class="btn btn-tg" data-link="dm" href="https://t.me/promohacoo" target="_blank" rel="noopener">📩 M'écrire en DM</a>
-          <a class="btn btn-ghost" href="index.html">← Retour aux bons plans</a>
-        </div>
-      </div>
     </div>
   </section>
 
@@ -286,15 +274,20 @@
 <div class="result-overlay" id="resultOverlay" role="dialog" aria-modal="true" aria-labelledby="resultTitle">
   <div class="card result-card winner-banner">
     <div class="crown">🎉</div>
-    <div class="state-badge done" id="resultTitle">Gagnant tiré au sort</div>
+    <div class="state-badge done" id="resultTitle">Gagnant provisoire, vérification en cours</div>
     <div class="winner-name gradient-text" id="resultName">@...</div>
     <p id="resultOdds" style="margin-bottom:6px"></p>
     <p id="resultTime" style="font-size:0.82rem;color:var(--text-dim)"></p>
     <div class="card claim-box" style="margin-top:8px">
-      <h3>⏳ 24 heures pour réclamer le lot</h3>
-      <p style="margin-bottom:8px">Le gagnant m'envoie en DM Telegram : son choix (Paire ou Doudoune), sa taille et son mode de livraison (Option A : adresse, Option B : point relais). Le lot part après confirmation définitive de ses commandes.</p>
-      <a class="btn btn-tg btn-block" data-link="dm" href="https://t.me/promohacoo" target="_blank" rel="noopener">📩 Réclamer le lot en DM</a>
-    </div>
+      <h3>✅ À vérifier avant d'annoncer</h3>
+      <ul class="check-list" style="margin-bottom:12px;font-size:.92rem">
+        <li>Abonné au canal (Telegram › canal › Abonnés › recherche du pseudo)</li>
+        <li>Abonné au TikTok frbonplan (TikTok › Followers › recherche)</li>
+        <li>Capture du partage du canal envoyée en DM</li>
+        <li>Commandes toujours valides (ni annulées, ni remboursées)</li>
+      </ul>
+      <p style="margin-bottom:8px">Tout est bon ? Annonce le gagnant : il a 24 h pour t'envoyer son choix (Paire ou Doudoune), sa taille et sa livraison (Option A adresse / Option B point relais). Une condition manque ? Clique sur « Relancer » pour un nouveau tirage.</p>
+      </div>
     <div class="btn-row" style="justify-content:center;margin-top:16px">
       <button class="btn btn-ghost" id="copyAnnounceBtn" type="button">📋 Copier l'annonce</button>
       <button class="btn btn-ghost" id="closeResultBtn" type="button">Fermer</button>
@@ -357,7 +350,7 @@
   var shareBtn = document.getElementById("shareBtn");
   shareBtn.addEventListener("click", function () {
     var url = typeof telegramChannel !== "undefined" ? telegramChannel : "https://t.me/promohacoo";
-    var data = { title: "Canal Telegram promohacoo", text: "Les meilleurs bons plans Hacoo, vérifiés chaque jour 👇", url: url };
+    var data = { title: "Canal Telegram Frbonplan", text: "Les meilleurs bons plans Hacoo, vérifiés chaque jour 👇", url: url };
     if (navigator.share) {
       navigator.share(data).catch(function () {});
     } else if (navigator.clipboard) {
