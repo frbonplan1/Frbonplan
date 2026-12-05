@@ -6,7 +6,7 @@
    ===================================================================== */
 
 // 1) Nombre de membres actuels du canal Telegram, et objectif
-const currentMembers = 1400;
+const currentMembers = 1362;
 const targetMembers = 1500;
 
 // 2) État de la page concours :
@@ -28,6 +28,10 @@ const participants = [
 // 5) Lien de ton DM Telegram (pour l'envoi des captures et la réclamation du lot)
 //    Remplace par ton lien perso, ex. "https://t.me/TonPseudo"
 const telegramDM = "https://t.me/promohacoo";
+
+// 6) Lien de ton formulaire d'inscription (Google Forms, Tally…)
+//    Laisse "" tant que le formulaire n'existe pas : le bouton sera masqué.
+const formulaireInscription = "";
 
 // Liens fixes (normalement rien à changer)
 const telegramChannel = "https://t.me/promohacoo";

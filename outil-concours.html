@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Outil organisateur — Concours 1 500 membres</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0b0f14">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@700&display=swap">
+<link rel="stylesheet" href="style.css">
+<style>
+  body { padding-bottom: 40px; }
+  textarea {
+    width: 100%; min-height: 170px; resize: vertical; padding: 14px; border-radius: 12px;
+    background: #0d1218; color: var(--text); border: 1px solid var(--border);
+    font: 0.85rem/1.5 "JetBrains Mono", ui-monospace, monospace;
+  }
+  textarea:focus { outline: 2px solid var(--gold); border-color: transparent; }
+  label.step-title { display: block; font-family: var(--font-title); font-weight: 700; font-size: 1.05rem; margin-bottom: 6px; }
+  .hint { font-size: 0.85rem; color: var(--text-dim); margin-bottom: 10px; }
+  .file-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 8px; font-size: 0.85rem; color: var(--text-dim); }
+  .res-table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+  .res-table th, .res-table td { text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--border); vertical-align: top; }
+  .res-table th { color: var(--text-dim); font-weight: 600; position: sticky; top: 0; background: var(--card); }
+  .res-scroll { max-height: 460px; overflow: auto; border: 1px solid var(--border); border-radius: 12px; }
+  .pill { display: inline-block; padding: 2px 9px; border-radius: 999px; font-size: 0.75rem; font-weight: 700; }
+  .pill.ok { background: rgba(62,207,142,.15); color: var(--green); }
+  .pill.ko { background: rgba(255,105,82,.15); color: #ff8b78; }
+  .warn-list { margin: 0; padding-left: 18px; color: var(--text-soft); font-size: 0.88rem; display: grid; gap: 4px; max-height: 260px; overflow: auto; }
+  .kpis { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+  @media (min-width: 760px) { .kpis { grid-template-columns: repeat(5, 1fr); } }
+  .code-out { min-height: 220px; }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="concours.html">
+      <img src="icon-192.png" alt="" width="38" height="38">
+      <div class="brand-name">FR<span>BONPLAN</span><small>Outil organisateur (page privée)</small></div>
+    </a>
+  </div>
+</header>
+
+<main class="wrap" style="padding-top:28px">
+  <h1 style="font-size:clamp(1.6rem,5vw,2.4rem)">Calcul automatique des tickets</h1>
+  <p class="lede">Colle les réponses du formulaire et tes Order Records Hacoo : l'outil vérifie chaque commande, calcule les tickets (1, 15 ou 25), retire les doublons et les annulations, puis te donne la liste prête à coller dans <b>concours-config.js</b>.</p>
+  <p class="notice">Tout se passe dans ton navigateur : rien n'est envoyé sur Internet. Ce que tu colles est gardé sur cet appareil pour la prochaine fois.</p>
+
+  <!-- 1. Réponses du formulaire -->
+  <div class="card" style="margin-top:22px">
+    <label class="step-title" for="formInput">1. Réponses du formulaire</label>
+    <p class="hint">Dans Google Sheets (onglet des réponses) : clique sur le coin en haut à gauche pour tout sélectionner, copie, puis colle ici. Un fichier .csv marche aussi. Il faut au moins une colonne « Telegram » ; la colonne « commande » ou « Order » est lue si elle existe. Une simple liste de pseudos (un par ligne) fonctionne aussi.</p>
+    <textarea id="formInput" placeholder="Horodateur	Pseudo Telegram	Pseudo TikTok	Numéros de commande&#10;05/12/2026 20:10	@julie	julie_tt	2412051234567890&#10;05/12/2026 20:12	@marc	marc.tk	"></textarea>
+    <div class="file-row"><span>ou importer un fichier :</span><input type="file" id="formFile" accept=".csv,.tsv,.txt"></div>
+  </div>
+
+  <!-- 2. Order Records -->
+  <div class="card" style="margin-top:16px">
+    <label class="step-title" for="ordersInput">2. Tes Order Records Hacoo</label>
+    <p class="hint">Dans Hacoo Affiliate Program › Order Records, sélectionne toute la liste des commandes (ou exporte-la si c'est possible), copie et colle ici, même en vrac. L'outil repère tout seul les numéros de commande. Une ligne qui contient « annulé », « cancel », « refund », « remboursé » ou « retour » marque la commande comme annulée.</p>
+    <textarea id="ordersInput" placeholder="Order No: 2412051234567890   12,99 €   Completed&#10;Order No: 2412059876543210   8,50 €   Cancelled"></textarea>
+    <div class="file-row"><span>ou importer un fichier :</span><input type="file" id="ordersFile" accept=".csv,.tsv,.txt"></div>
+  </div>
+
+  <!-- 3. Exclusions -->
+  <div class="card" style="margin-top:16px">
+    <label class="step-title" for="excludeInput">3. Pseudos ou commandes à exclure (facultatif)</label>
+    <p class="hint">Un pseudo ou un numéro de commande par ligne : triche, mini-commandes fictives, remboursement signalé ailleurs… Un pseudo listé ici est disqualifié. Un numéro listé ici disqualifie la personne qui l'a déclaré.</p>
+    <textarea id="excludeInput" style="min-height:90px" placeholder="@tricheur&#10;2412050000000000"></textarea>
+  </div>
+
+  <div class="btn-row" style="margin:20px 0 8px">
+    <button class="btn btn-primary" id="runBtn" type="button">⚙️ Calculer les tickets</button>
+    <button class="btn btn-ghost" id="clearBtn" type="button">Tout effacer</button>
+  </div>
+
+  <!-- Résultats -->
+  <div id="results" hidden>
+    <div class="kpis" style="margin-top:18px">
+      <div class="stat-tile"><b id="kParticipants">0</b><span>participants retenus</span></div>
+      <div class="stat-tile"><b id="kTickets">0</b><span>tickets au total</span></div>
+      <div class="stat-tile"><b id="kBuyers">0</b><span>acheteurs validés</span></div>
+      <div class="stat-tile"><b id="kOrders">0</b><span>commandes validées</span></div>
+      <div class="stat-tile"><b id="kOut">0</b><span>disqualifiés</span></div>
+    </div>
+
+    <div class="card" style="margin-top:16px" id="warnBox">
+      <h3>À regarder</h3>
+      <ul class="warn-list" id="warnList"></ul>
+    </div>
+
+    <div class="card" style="margin-top:16px">
+      <h3>Détail par participant</h3>
+      <div class="res-scroll">
+        <table class="res-table">
+          <thead><tr><th>Pseudo</th><th>Commandes validées</th><th>Tickets</th><th>Statut</th></tr></thead>
+          <tbody id="resBody"></tbody>
+        </table>
+      </div>
+      <div class="btn-row" style="margin-top:12px">
+        <button class="btn btn-ghost" id="csvBtn" type="button">⬇️ Télécharger le détail (.csv)</button>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:16px">
+      <h3>4. Liste à coller dans concours-config.js</h3>
+      <p class="hint">Copie ce bloc et remplace tout le bloc <b>const participants = [ … ];</b> du fichier concours-config.js sur GitHub (icône crayon › tout sélectionner le bloc › coller › Commit).</p>
+      <textarea id="codeOut" class="code-out" readonly></textarea>
+      <div class="btn-row" style="margin-top:12px">
+        <button class="btn btn-primary" id="copyCodeBtn" type="button">📋 Copier la liste</button>
+      </div>
+    </div>
+  </div>
+</main>
+
+<script src="site.js"></script>
+<script>
+(function () {
+  "use strict";
+
+  var $ = function (id) { return document.getElementById(id); };
+  var KEYS = { form: "fbp_outil_form", orders: "fbp_outil_orders", exclude: "fbp_outil_exclude" };
+  var CANCEL_RE = /(annul|cancel|refund|rembours|retour|return|closed|ferm)/i;
+
+  /* ---------- Mémoire locale ---------- */
+  [["formInput", KEYS.form], ["ordersInput", KEYS.orders], ["excludeInput", KEYS.exclude]].forEach(function (pair) {
+    var el = $(pair[0]);
+    try { el.value = localStorage.getItem(pair[1]) || ""; } catch (e) {}
+    el.addEventListener("input", function () { try { localStorage.setItem(pair[1], el.value); } catch (e) {} });
+  });
+  function loadFile(inputId, targetId) {
+    $(inputId).addEventListener("change", function (e) {
+      var f = e.target.files[0];
+      if (!f) return;
+      var r = new FileReader();
+      r.onload = function () { $(targetId).value = String(r.result); $(targetId).dispatchEvent(new Event("input")); showToast("Fichier chargé"); };
+      r.readAsText(f, "utf-8");
+    });
+  }
+  loadFile("formFile", "formInput");
+  loadFile("ordersFile", "ordersInput");
+
+  /* ---------- Lecture CSV / TSV (gère les guillemets et les retours à la ligne) ---------- */
+  function parseTable(text) {
+    text = text.replace(/^﻿/, "");
+    var firstLine = text.split(/\r?\n/)[0] || "";
+    var delim = firstLine.indexOf("\t") !== -1 ? "\t" : (firstLine.split(";").length > firstLine.split(",").length ? ";" : ",");
+    var rows = [], row = [], field = "", inQ = false;
+    for (var i = 0; i < text.length; i++) {
+      var c = text[i];
+      if (inQ) {
+        if (c === '"') { if (text[i + 1] === '"') { field += '"'; i++; } else { inQ = false; } }
+        else field += c;
+      } else if (c === '"' && field === "") { inQ = true; }
+      else if (c === delim) { row.push(field); field = ""; }
+      else if (c === "\n" || c === "\r") {
+        if (c === "\r" && text[i + 1] === "\n") i++;
+        row.push(field); rows.push(row); row = []; field = "";
+      } else field += c;
+    }
+    if (field !== "" || row.length) { row.push(field); rows.push(row); }
+    return rows.filter(function (r) { return r.some(function (x) { return x.trim() !== ""; }); });
+  }
+
+  /* ---------- Normalisation ---------- */
+  function normPseudo(p) {
+    p = String(p || "").trim().replace(/\s+/g, "").replace(/^https?:\/\/t\.me\//i, "");
+    if (!p) return "";
+    if (p[0] !== "@") p = "@" + p;
+    return p;
+  }
+  // Un numéro de commande = suite de 8 caractères ou plus, avec au moins 6 chiffres
+  function extractOrderNos(text) {
+    var out = [];
+    (String(text || "").match(/[A-Za-z0-9]{8,}/g) || []).forEach(function (tok) {
+      if ((tok.match(/\d/g) || []).length >= 6) out.push(tok.toUpperCase());
+    });
+    return out;
+  }
+  function ticketsFor(n) { if (n > 3) return 25; if (n >= 2) return 15; return 1; }
+
+  /* ---------- Calcul ---------- */
+  function run() {
+    var warnings = [];
+    var formText = $("formInput").value;
+    var ordersText = $("ordersInput").value;
+    if (!formText.trim()) { showToast("Colle d'abord les réponses du formulaire"); return; }
+
+    // Order Records : numéros valides et annulés
+    var valid = {}, cancelled = {};
+    ordersText.split(/\r?\n/).forEach(function (line) {
+      var nos = extractOrderNos(line);
+      var isCancel = CANCEL_RE.test(line);
+      nos.forEach(function (no) { if (isCancel) cancelled[no] = true; else valid[no] = true; });
+    });
+    Object.keys(cancelled).forEach(function (no) { delete valid[no]; });
+    var hasRecords = Object.keys(valid).length + Object.keys(cancelled).length > 0;
+    if (!hasRecords) warnings.push("Aucun Order Record collé : tout le monde reçoit 1 ticket de base, aucune commande n'est validée.");
+
+    // Exclusions
+    var excludedPseudos = {}, excludedOrders = {};
+    $("excludeInput").value.split(/\r?\n/).forEach(function (line) {
+      line = line.trim();
+      if (!line) return;
+      var nos = extractOrderNos(line);
+      if (nos.length && line.replace(/\s/g, "").length === nos.join("").length) nos.forEach(function (n) { excludedOrders[n] = true; });
+      else excludedPseudos[normPseudo(line).toLowerCase()] = true;
+    });
+
+    // Réponses du formulaire
+    var rows = parseTable(formText);
+    var header = rows[0].map(function (h) { return h.toLowerCase(); });
+    var tgCol = header.findIndex(function (h) { return h.indexOf("telegram") !== -1 && h.indexOf("pseudo") !== -1; });
+    if (tgCol === -1) tgCol = header.findIndex(function (h) { return h.indexOf("telegram") !== -1 && !/partag|abonn|\?/.test(h); });
+    var orderCol = header.findIndex(function (h) { return /(num[ée]ro|n°|no\b|order).*(commande|order)|order\s*no|commande/.test(h); });
+    var dataRows = rows;
+    if (tgCol !== -1) { dataRows = rows.slice(1); }
+    else {
+      tgCol = 0;
+      if (rows[0].length > 1) warnings.push("Colonne « Telegram » introuvable : j'ai pris la 1ʳᵉ colonne comme pseudo. Vérifie le résultat.");
+    }
+
+    var people = {}, order = [];
+    dataRows.forEach(function (r, idx) {
+      var pseudo = normPseudo(r[tgCol]);
+      if (!pseudo || pseudo === "@") { warnings.push("Ligne " + (idx + 2) + " sans pseudo Telegram : ignorée."); return; }
+      var key = pseudo.toLowerCase();
+      if (!people[key]) { people[key] = { pseudo: pseudo, declared: {}, rowsCount: 0 }; order.push(key); }
+      people[key].rowsCount++;
+      if (orderCol !== -1) extractOrderNos(r[orderCol]).forEach(function (no) { people[key].declared[no] = true; });
+    });
+
+    // Attribution des commandes (une commande = un seul participant)
+    var owner = {};
+    var results = [];
+    order.forEach(function (key) {
+      var p = people[key];
+      var res = { pseudo: p.pseudo, validated: [], notFound: [], status: "ok", reason: "" };
+      if (p.rowsCount > 1) warnings.push(p.pseudo + " s'est inscrit " + p.rowsCount + " fois : fusionné en une seule participation.");
+      if (excludedPseudos[key]) { res.status = "ko"; res.reason = "Exclu manuellement"; }
+      Object.keys(p.declared).forEach(function (no) {
+        if (excludedOrders[no]) { res.status = "ko"; res.reason = "Commande exclue (" + no + ")"; return; }
+        if (cancelled[no]) { res.status = "ko"; res.reason = "Commande annulée/remboursée (" + no + ")"; return; }
+        if (!valid[no]) { res.notFound.push(no); return; }
+        if (owner[no] && owner[no] !== key) {
+          warnings.push("Commande " + no + " déclarée par " + people[owner[no]].pseudo + " ET " + p.pseudo + " : comptée seulement pour le premier inscrit.");
+          return;
+        }
+        owner[no] = key;
+        res.validated.push(no);
+      });
+      if (res.notFound.length && hasRecords) {
+        warnings.push(p.pseudo + " : commande(s) introuvable(s) dans tes Order Records → " + res.notFound.join(", "));
+      }
+      res.tickets = res.status === "ok" ? ticketsFor(res.validated.length) : 0;
+      results.push(res);
+    });
+
+    render(results, warnings);
+  }
+
+  /* ---------- Affichage ---------- */
+  var lastResults = [];
+  function render(results, warnings) {
+    lastResults = results;
+    var kept = results.filter(function (r) { return r.status === "ok"; });
+    var fmt = function (n) { return Number(n).toLocaleString("fr-FR"); };
+    $("kParticipants").textContent = fmt(kept.length);
+    $("kTickets").textContent = fmt(kept.reduce(function (s, r) { return s + r.tickets; }, 0));
+    $("kBuyers").textContent = fmt(kept.filter(function (r) { return r.validated.length > 0; }).length);
+    $("kOrders").textContent = fmt(kept.reduce(function (s, r) { return s + r.validated.length; }, 0));
+    $("kOut").textContent = fmt(results.length - kept.length);
+
+    var wl = $("warnList");
+    wl.innerHTML = "";
+    if (!warnings.length) warnings = ["Rien à signaler 👌"];
+    warnings.forEach(function (w) { var li = document.createElement("li"); li.textContent = w; wl.appendChild(li); });
+
+    var body = $("resBody");
+    body.innerHTML = "";
+    results.slice().sort(function (a, b) { return b.tickets - a.tickets || a.pseudo.localeCompare(b.pseudo); }).forEach(function (r) {
+      var tr = document.createElement("tr");
+      var cells = [r.pseudo, String(r.validated.length), String(r.tickets)];
+      cells.forEach(function (c) { var td = document.createElement("td"); td.textContent = c; tr.appendChild(td); });
+      var td = document.createElement("td");
+      var pill = document.createElement("span");
+      pill.className = "pill " + r.status;
+      pill.textContent = r.status === "ok" ? "Retenu" : "Disqualifié";
+      td.appendChild(pill);
+      if (r.reason) { var small = document.createElement("div"); small.style.cssText = "font-size:.78rem;color:var(--text-dim);margin-top:4px"; small.textContent = r.reason; td.appendChild(small); }
+      tr.appendChild(td);
+      body.appendChild(tr);
+    });
+
+    var lines = kept.map(function (r) {
+      return '  { pseudo: ' + JSON.stringify(r.pseudo) + ', tickets: ' + r.tickets + ' },';
+    });
+    $("codeOut").value = "const participants = [\n" + lines.join("\n") + "\n];";
+    $("results").hidden = false;
+    $("results").scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+
+  $("runBtn").addEventListener("click", run);
+  $("clearBtn").addEventListener("click", function () {
+    if (!window.confirm("Effacer tout ce qui a été collé ?")) return;
+    ["formInput", "ordersInput", "excludeInput"].forEach(function (id) { $(id).value = ""; $(id).dispatchEvent(new Event("input")); });
+    $("results").hidden = true;
+  });
+  $("copyCodeBtn").addEventListener("click", function () {
+    var t = $("codeOut");
+    t.select();
+    (navigator.clipboard ? navigator.clipboard.writeText(t.value) : Promise.reject()).then(
+      function () { showToast("Liste copiée ✓"); },
+      function () { document.execCommand("copy"); showToast("Liste copiée ✓"); }
+    );
+  });
+  $("csvBtn").addEventListener("click", function () {
+    var rows = [["pseudo", "commandes_validees", "numeros_valides", "tickets", "statut", "raison"]];
+    lastResults.forEach(function (r) {
+      rows.push([r.pseudo, r.validated.length, r.validated.join(" "), r.tickets, r.status === "ok" ? "retenu" : "disqualifie", r.reason]);
+    });
+    var csv = rows.map(function (r) { return r.map(function (c) { return '"' + String(c).replace(/"/g, '""') + '"'; }).join(";"); }).join("\n");
+    var blob = new Blob(["﻿" + csv], { type: "text/csv;charset=utf-8" });
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "concours-tickets-" + new Date().toISOString().slice(0, 10) + ".csv";
+    a.click();
+  });
+})();
+</script>
+</body>
+</html>
