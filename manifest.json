@@ -2,7 +2,7 @@
   "id": "./",
   "name": "Frbonplan",
   "short_name": "Frbonplan",
-  "description": "Application Frbonplan : bons plans, codes promo, favoris et boutique de montres.",
+  "description": "Application Frbonplan : bons plans Hacoo, codes promo et concours 1 500 membres.",
   "lang": "fr-FR",
   "dir": "ltr",
   "start_url": "./index.html",
@@ -19,7 +19,7 @@
   "prefer_related_applications": false,
   "icons": [
     {
-      "src": "unnamed.png",
+      "src": "icon-192.png",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any maskable"
@@ -33,36 +33,36 @@
   ],
   "shortcuts": [
     {
-      "name": "Offres",
-      "short_name": "Offres",
-      "url": "./index.html#offres",
+      "name": "Concours 1 500 membres",
+      "short_name": "Concours",
+      "url": "./concours.html",
       "icons": [
         {
-          "src": "unnamed.png",
+          "src": "icon-192.png",
           "sizes": "192x192",
           "type": "image/png"
         }
       ]
     },
     {
-      "name": "Montres",
-      "short_name": "Montres",
-      "url": "./index.html#montres",
+      "name": "Codes promo",
+      "short_name": "Codes",
+      "url": "./index.html#codes",
       "icons": [
         {
-          "src": "unnamed.png",
+          "src": "icon-192.png",
           "sizes": "192x192",
           "type": "image/png"
         }
       ]
     },
     {
-      "name": "Favoris",
-      "short_name": "Favoris",
-      "url": "./index.html#favoris",
+      "name": "Sélections Hacoo",
+      "short_name": "Sélections",
+      "url": "./index.html#selections",
       "icons": [
         {
-          "src": "unnamed.png",
+          "src": "icon-192.png",
           "sizes": "192x192",
           "type": "image/png"
         }

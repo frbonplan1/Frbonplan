@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Concours 1 500 membres — Frbonplan × promohacoo</title>
+<meta name="description" content="Grand concours des 1 500 membres du canal Telegram promohacoo : une paire ou une doudoune au choix à gagner. Conditions, tickets bonus acheteurs, règlement et tirage au sort.">
+<meta name="theme-color" content="#0b0f14">
+<meta name="color-scheme" content="dark">
+<meta name="format-detection" content="telephone=no">
+<link rel="canonical" href="https://frbonplan.github.io/Frbonplan/concours.html">
+
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="🎁 Concours 1 500 membres — une paire ou une doudoune à gagner">
+<meta property="og:description" content="Abonne-toi au canal Telegram promohacoo et au TikTok frbonplan, partage le canal : 1 ticket. Jusqu'à 25 tickets pour les acheteurs.">
+<meta property="og:image" content="https://frbonplan.github.io/Frbonplan/unnamed.png">
+<meta property="og:url" content="https://frbonplan.github.io/Frbonplan/concours.html">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="🎁 Concours 1 500 membres — Frbonplan">
+<meta name="twitter:description" content="Une paire ou une doudoune au choix à gagner dès 1 500 membres sur le canal Telegram promohacoo.">
+<meta name="twitter:image" content="https://frbonplan.github.io/Frbonplan/unnamed.png">
+
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="manifest" href="manifest.json">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@700&display=swap">
+<link rel="stylesheet" href="style.css">
+
+<!-- Google Analytics 4 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-X63CVF6T6L"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-X63CVF6T6L');
+</script>
+
+<!-- =====================================================================
+     RÉGLAGES DU CONCOURS : tout se modifie dans le fichier concours-config.js
+     (membres, état du tirage, gagnant, liste des participants, lien DM).
+     ===================================================================== -->
+<script src="concours-config.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#concours">Aller au contenu</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="index.html">
+      <img src="icon-192.png" alt="Logo Frbonplan" width="38" height="38">
+      <div class="brand-name">FR<span>BONPLAN</span><small>Bons plans Hacoo</small></div>
+    </a>
+    <nav class="main-nav" aria-label="Navigation principale">
+      <a href="index.html#selections">Sélections</a>
+      <a href="index.html#codes">Codes promo</a>
+      <a href="concours.html" class="nav-contest active">🎁 Concours 1 500</a>
+      <a href="#reglement">Règlement</a>
+      <a href="index.html#contact">Contact</a>
+    </nav>
+    <button class="menu-toggle" id="menuToggle" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="mobileNav">☰</button>
+  </div>
+  <nav class="mobile-nav" id="mobileNav" aria-label="Menu mobile">
+    <a href="#participer" class="nav-contest">🎟️ Participer au concours</a>
+    <a href="#reglement">📜 Règlement</a>
+    <a href="index.html#selections">🛍️ Sélections &amp; bons plans Hacoo</a>
+    <a href="index.html#codes">🎟️ Codes promo</a>
+    <a data-link="channel" href="https://t.me/promohacoo" target="_blank" rel="noopener">✈️ Canal Telegram</a>
+    <a data-link="tiktok" href="https://www.tiktok.com/@frbonplan" target="_blank" rel="noopener">🎵 TikTok frbonplan</a>
+    <a href="index.html">🏠 Accueil</a>
+  </nav>
+</header>
+
+<main id="concours">
+
+  <!-- ================= BANNIÈRE GAGNANT (drawState = "GAGNANT_DESIGNE") ================= -->
+  <section id="winnerSection" hidden style="padding-bottom:0">
+    <div class="wrap">
+      <div class="winner-banner">
+        <div class="crown">🏆</div>
+        <div class="state-badge done">Résultat officiel du concours 1 500 membres</div>
+        <div class="winner-name gradient-text" id="officialWinnerName">@...</div>
+        <p style="color:var(--text);font-size:1.05rem;margin-bottom:0">Félicitations ! Tu remportes <b>une paire ou une doudoune au choix</b> parmi la sélection du canal.</p>
+        <div class="card claim-box">
+          <h3>⏳ Tu as 24 heures pour me contacter en DM</h3>
+          <p>Envoie-moi sur Telegram :</p>
+          <ul class="check-list">
+            <li>Ton choix : <b>Paire ou Doudoune</b></li>
+            <li>Ta taille</li>
+            <li>Ton mode de livraison : <b>Option A</b> (à ton adresse) ou <b>Option B</b> (point relais)</li>
+          </ul>
+          <p class="notice" style="margin:14px 0">Sans message de ta part sous 24 h, un nouveau tirage sera effectué. Le lot est envoyé uniquement après confirmation définitive de tes commandes.</p>
+          <a class="btn btn-tg btn-block" data-link="dm" href="https://t.me/promohacoo" target="_blank" rel="noopener">📩 Réclamer mon lot en DM</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= EN-TÊTE DU CONCOURS ================= -->
+  <section class="contest-hero">
+    <div class="wrap">
+      <div id="stateBadge" class="state-badge"><i></i>Concours en cours</div>
+      <h1 style="margin-top:16px">Concours des <span class="gradient-text">1 500 membres</span></h1>
+      <p class="lede">Pour fêter les 1 500 membres du canal Telegram <b>promohacoo</b>, un membre gagne son lot. Participation gratuite, et des tickets bonus pour celles et ceux qui commandent via mes liens frbonplan.</p>
+
+      <div class="prize-row">
+        <div class="prize"><span>👟</span>Une paire</div>
+        <div class="prize-or">ou</div>
+        <div class="prize"><span>🧥</span>Une doudoune</div>
+      </div>
+      <p style="font-size:0.88rem;color:var(--text-dim)">Au choix du gagnant, parmi la sélection du canal.</p>
+
+      <div class="card" style="max-width:640px;margin:24px auto 0;text-align:left">
+        <div class="progress" style="margin-top:0">
+          <div class="progress-top"><span><b data-members>—</b> membres</span><span>objectif <span data-target>1 500</span></span></div>
+          <div class="progress-track"><div class="progress-fill"></div></div>
+          <div class="progress-bottom"><span data-pct>0 %</span><span id="leftLabel">encore <span data-left>—</span> membres avant le tirage</span></div>
+        </div>
+        <div class="stat-tiles">
+          <div class="stat-tile"><b data-members>—</b><span>membres</span></div>
+          <div class="stat-tile"><b id="statParticipants">0</b><span>participants validés</span></div>
+          <div class="stat-tile"><b id="statTickets">0</b><span>tickets validés</span></div>
+        </div>
+      </div>
+
+      <div class="btn-row" id="heroButtons" style="justify-content:center;margin-top:24px">
+        <a class="btn btn-primary" href="#participer">🎟️ Comment participer</a>
+        <a class="btn btn-tg" data-link="channel" href="https://t.me/promohacoo" target="_blank" rel="noopener">✈️ Rejoindre le canal</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= MODULE DE TIRAGE (drawState = "TIRAGE_OUVERT") ================= -->
+  <section id="drawSection" hidden>
+    <div class="wrap">
+      <div class="section-head center">
+        <div class="eyebrow" style="justify-content:center">Tirage au sort</div>
+        <h2>Le tirage est ouvert 🎡</h2>
+        <p>Chaque participant occupe une part de la roue proportionnelle à son nombre de tickets. Le résultat est tiré au hasard par le navigateur (générateur aléatoire sécurisé), pondéré par les tickets.</p>
+      </div>
+      <div class="draw-zone">
+        <div>
+          <div class="wheel-wrap">
+            <div class="wheel-pointer" aria-hidden="true"></div>
+            <canvas id="wheel" width="880" height="880" aria-label="Roue de tirage au sort"></canvas>
+            <div class="wheel-center">1 500</div>
+          </div>
+          <div class="draw-ticker" id="drawTicker" aria-live="polite">&nbsp;</div>
+          <div id="spinArea" style="text-align:center">
+            <button class="btn btn-primary" id="spinBtn" type="button" style="min-width:240px">🎲 Lancer le tirage</button>
+          </div>
+          <p class="notice" id="liveNotice" style="margin-top:16px">Le tirage officiel est lancé <b>en direct</b> par frbonplan. Suis-le sur le canal Telegram : seul ce tirage fait foi, et le gagnant sera affiché ici ensuite.</p>
+          <p class="notice" id="adminWarnings" hidden style="margin-top:12px;border-left-color:var(--coral)"></p>
+        </div>
+        <div class="card">
+          <h3>Participants validés</h3>
+          <p style="font-size:0.88rem"><span id="drawParticipantsCount">0</span> participants · <span id="drawTicketsCount">0</span> tickets</p>
+          <div class="participant-list" id="participantList"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= CONDITIONS ================= -->
+  <section id="participer">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div class="eyebrow">Conditions de participation</div>
+        <h2>Comment obtenir tes tickets</h2>
+        <p>Plus tu as de tickets, plus ta part de la roue est grande. Une personne = un pseudo Telegram.</p>
+      </div>
+
+      <div class="grid grid-2">
+        <!-- Participation de base -->
+        <div class="card reveal">
+          <div class="icon-bubble">🎟️</div>
+          <h3>Participation de base — gratuite</h3>
+          <p><b style="color:var(--gold-soft)">= 1 ticket</b> si tu remplis les 3 conditions :</p>
+          <ul class="check-list">
+            <li>Être abonné au canal Telegram <b>t.me/promohacoo</b></li>
+            <li>Être abonné au TikTok <b>frbonplan</b></li>
+            <li>Avoir partagé le canal</li>
+          </ul>
+          <div class="btn-row" style="margin-top:18px">
+            <a class="btn btn-tg" data-link="channel" href="https://t.me/promohacoo" target="_blank" rel="noopener">✈️ Canal Telegram</a>
+            <a class="btn btn-ghost" data-link="tiktok" href="https://www.tiktok.com/@frbonplan" target="_blank" rel="noopener">🎵 TikTok frbonplan</a>
+            <button class="btn btn-ghost" id="shareBtn" type="button">🔗 Partager le canal</button>
+          </div>
+        </div>
+
+        <!-- Multiplicateurs -->
+        <div class="card reveal">
+          <div class="icon-bubble">🚀</div>
+          <h3>Multiplicateurs acheteurs</h3>
+          <p>Commandes passées via mes liens <b>frbonplan</b>. <b>Les anciennes et les nouvelles commandes sont acceptées.</b></p>
+          <div class="ticket-table">
+            <div class="ticket-row"><span>1 commande validée</span><span class="t-count">1 ticket</span></div>
+            <div class="ticket-row hot"><span>2 ou 3 commandes validées</span><span class="t-count">15 tickets</span></div>
+            <div class="ticket-row hot"><span>Plus de 3 commandes validées</span><span class="t-count">25 tickets</span></div>
+          </div>
+          <p style="font-size:0.84rem;margin:12px 0 0;color:var(--text-dim)">Ton nombre de tickets correspond au palier atteint (il ne s'additionne pas aux paliers précédents).</p>
+        </div>
+      </div>
+
+      <!-- Procédure de validation -->
+      <div class="card reveal" style="margin-top:16px">
+        <div class="grid grid-2" style="align-items:center">
+          <div>
+            <div class="icon-bubble">📸</div>
+            <h3>Faire valider mes commandes</h3>
+            <ol style="color:var(--text-soft);padding-left:20px;margin:0 0 6px">
+              <li>Fais une capture d'écran de chaque commande, avec le <b>numéro de commande (Order No) bien visible</b>.</li>
+              <li>Envoie-les-moi en DM sur Telegram avec ton pseudo Telegram.</li>
+              <li>Je vérifie chaque commande à la main dans mon tableau de bord <b>Hacoo Affiliate Program › Order Records</b>, puis je t'ajoute à la liste avec ton nombre de tickets.</li>
+            </ol>
+          </div>
+          <div>
+            <a class="btn btn-tg btn-block" data-link="dm" href="https://t.me/promohacoo" target="_blank" rel="noopener">📩 Envoyer mes captures en DM</a>
+            <p style="font-size:0.84rem;margin:10px 0 0;text-align:center;color:var(--text-dim)">Seules les commandes retrouvées dans mes Order Records sont comptées.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= RÈGLEMENT ================= -->
+  <section id="reglement">
+    <div class="wrap">
+      <div class="card rules reveal">
+        <div class="eyebrow" style="color:#ff8b78">Règlement</div>
+        <h2>Règles anti-abus &amp; remise du lot</h2>
+        <ol>
+          <li>Toute commande <b>annulée, retournée ou remboursée</b> entraîne la disqualification immédiate et l'annulation de tous les tickets du participant.</li>
+          <li>Les <b>mini-commandes fictives</b> (passées uniquement pour gonfler le nombre de tickets) sont disqualifiées.</li>
+          <li>Seules les commandes passées via les liens frbonplan et retrouvées dans le tableau de bord Hacoo Affiliate Program (Order Records) sont validées.</li>
+          <li>Le tirage a lieu <b>dès que le canal atteint 1 500 membres</b>. Il est pondéré par le nombre de tickets validés de chaque participant.</li>
+          <li>Le gagnant est annoncé sur le canal Telegram et sur cette page. Il a <b>24 heures</b> pour me contacter en DM avec son choix (Paire ou Doudoune), sa taille et son mode de livraison.</li>
+          <li>L'envoi du lot est déclenché <b>uniquement après confirmation définitive des commandes</b> du gagnant.</li>
+        </ol>
+        <div class="delivery-opts">
+          <div><b>📦 Option A</b><br>Livraison directe à ton adresse</div>
+          <div><b>📍 Option B</b><br>Livraison en point relais</div>
+        </div>
+        <p style="font-size:0.84rem;margin:16px 0 0;color:var(--text-dim)">Concours organisé par Frbonplan, indépendamment de Hacoo, TikTok et Telegram, qui ne le parrainent pas et n'en sont pas responsables. Participation de base gratuite, sans obligation d'achat.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= CTA FINAL ================= -->
+  <section>
+    <div class="wrap">
+      <div class="final-cta reveal">
+        <h2>Une question sur ta participation ?</h2>
+        <p style="max-width:520px;margin:0 auto 22px">Écris-moi en DM sur Telegram, je réponds à tout le monde.</p>
+        <div class="btn-row">
+          <a class="btn btn-tg" data-link="dm" href="https://t.me/promohacoo" target="_blank" rel="noopener">📩 M'écrire en DM</a>
+          <a class="btn btn-ghost" href="index.html">← Retour aux bons plans</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-links">
+      <a href="index.html">Accueil</a>
+      <a href="index.html#codes">Codes promo</a>
+      <a href="#reglement">Règlement</a>
+      <a data-link="channel" href="https://t.me/promohacoo" target="_blank" rel="noopener">Telegram</a>
+      <a data-link="tiktok" href="https://www.tiktok.com/@frbonplan" target="_blank" rel="noopener">TikTok</a>
+    </div>
+    <p>Frbonplan est un site indépendant, membre du programme d'affiliation Hacoo. Frbonplan n'est pas Hacoo et ne vend aucun article.</p>
+    <p>© <span data-year>2026</span> Frbonplan</p>
+  </div>
+</footer>
+
+<!-- Barre d'action mobile -->
+<div class="mobile-cta">
+  <a class="btn btn-primary" href="#participer">🎟️ Participer</a>
+  <a class="btn btn-tg" data-link="dm" href="https://t.me/promohacoo" target="_blank" rel="noopener">📩 DM</a>
+</div>
+
+<!-- Fenêtre résultat du tirage -->
+<div class="result-overlay" id="resultOverlay" role="dialog" aria-modal="true" aria-labelledby="resultTitle">
+  <div class="card result-card winner-banner">
+    <div class="crown">🎉</div>
+    <div class="state-badge done" id="resultTitle">Gagnant tiré au sort</div>
+    <div class="winner-name gradient-text" id="resultName">@...</div>
+    <p id="resultOdds" style="margin-bottom:6px"></p>
+    <p id="resultTime" style="font-size:0.82rem;color:var(--text-dim)"></p>
+    <div class="card claim-box" style="margin-top:8px">
+      <h3>⏳ 24 heures pour réclamer le lot</h3>
+      <p style="margin-bottom:8px">Le gagnant m'envoie en DM Telegram : son choix (Paire ou Doudoune), sa taille et son mode de livraison (Option A : adresse, Option B : point relais). Le lot part après confirmation définitive de ses commandes.</p>
+      <a class="btn btn-tg btn-block" data-link="dm" href="https://t.me/promohacoo" target="_blank" rel="noopener">📩 Réclamer le lot en DM</a>
+    </div>
+    <div class="btn-row" style="justify-content:center;margin-top:16px">
+      <button class="btn btn-ghost" id="copyAnnounceBtn" type="button">📋 Copier l'annonce</button>
+      <button class="btn btn-ghost" id="closeResultBtn" type="button">Fermer</button>
+    </div>
+  </div>
+</div>
+
+<script src="site.js"></script>
+<script>
+(function () {
+  "use strict";
+
+  /* ---------- Sécurité : valeurs par défaut si la config est incomplète ---------- */
+  var STATE = (typeof drawState === "string" ? drawState : "EN_COURS").trim().toUpperCase();
+  var WINNER = typeof officialWinner === "string" ? officialWinner.trim() : "";
+  var VALID_TICKETS = [1, 15, 25];
+  var isOrganizer = new URLSearchParams(location.search).get("tirage") === "1";
+
+  /* ---------- Nettoyage de la liste des participants ---------- */
+  var warnings = [];
+  var seen = {};
+  var list = (typeof participants !== "undefined" && Array.isArray(participants) ? participants : [])
+    .map(function (p) {
+      return { pseudo: String((p && p.pseudo) || "").trim(), tickets: Number(p && p.tickets) };
+    })
+    .filter(function (p) {
+      if (!p.pseudo) { warnings.push("Une ligne sans pseudo a été ignorée."); return false; }
+      if (/^@exemple\d*$/i.test(p.pseudo)) { warnings.push("Pseudo d'exemple encore présent : " + p.pseudo); }
+      var key = p.pseudo.toLowerCase();
+      if (seen[key]) { warnings.push("Pseudo en double ignoré : " + p.pseudo); return false; }
+      seen[key] = true;
+      if (!(p.tickets > 0) || Math.floor(p.tickets) !== p.tickets) {
+        warnings.push("Tickets invalides pour " + p.pseudo + " (ligne ignorée)."); return false;
+      }
+      if (VALID_TICKETS.indexOf(p.tickets) === -1) {
+        warnings.push(p.pseudo + " a " + p.tickets + " tickets (attendu : 1, 15 ou 25).");
+      }
+      return true;
+    });
+  var totalTickets = list.reduce(function (s, p) { return s + p.tickets; }, 0);
+  if (warnings.length) { console.warn("[Concours] " + warnings.join(" | ")); }
+
+  var fmt = function (n) { return Number(n).toLocaleString("fr-FR"); };
+
+  /* ---------- Chiffres affichés ---------- */
+  fillContestProgress();
+  applyConfigLinks();
+  document.getElementById("statParticipants").textContent = fmt(list.length);
+  document.getElementById("statTickets").textContent = fmt(totalTickets);
+  if (typeof currentMembers !== "undefined" && typeof targetMembers !== "undefined" && currentMembers >= targetMembers) {
+    document.getElementById("leftLabel").textContent = "Objectif atteint 🎉";
+  }
+
+  /* ---------- Partage du canal ---------- */
+  var shareBtn = document.getElementById("shareBtn");
+  shareBtn.addEventListener("click", function () {
+    var url = typeof telegramChannel !== "undefined" ? telegramChannel : "https://t.me/promohacoo";
+    var data = { title: "Canal Telegram promohacoo", text: "Les meilleurs bons plans Hacoo, vérifiés chaque jour 👇", url: url };
+    if (navigator.share) {
+      navigator.share(data).catch(function () {});
+    } else if (navigator.clipboard) {
+      navigator.clipboard.writeText(data.text + " " + url).then(function () { showToast("Lien du canal copié, colle-le à tes amis"); });
+    } else {
+      window.prompt("Copie ce lien :", url);
+    }
+  });
+
+  /* ---------- Affichage selon l'état ---------- */
+  var badge = document.getElementById("stateBadge");
+  var winnerSection = document.getElementById("winnerSection");
+  var drawSection = document.getElementById("drawSection");
+
+  if (STATE === "GAGNANT_DESIGNE") {
+    badge.className = "state-badge done";
+    badge.innerHTML = "<i></i>Concours terminé";
+    document.getElementById("officialWinnerName").textContent = WINNER || "Gagnant annoncé sur Telegram";
+    winnerSection.hidden = false;
+    document.getElementById("heroButtons").hidden = true;
+    document.title = "🏆 Gagnant : " + (WINNER || "annoncé") + " — Concours 1 500 membres Frbonplan";
+  } else if (STATE === "TIRAGE_OUVERT") {
+    badge.className = "state-badge live";
+    badge.innerHTML = "<i></i>Tirage en cours";
+    drawSection.hidden = false;
+    document.getElementById("heroButtons").innerHTML =
+      '<a class="btn btn-primary" href="#drawSection">🎡 Voir la roue du tirage</a>';
+    initDraw();
+  } else {
+    badge.className = "state-badge";
+    badge.innerHTML = "<i></i>Concours en cours";
+  }
+
+  /* =====================================================================
+     MODULE DE TIRAGE PONDÉRÉ
+     ===================================================================== */
+  function initDraw() {
+    var canvas = document.getElementById("wheel");
+    var ctx = canvas.getContext("2d");
+    var ticker = document.getElementById("drawTicker");
+    var spinBtn = document.getElementById("spinBtn");
+    var spinArea = document.getElementById("spinArea");
+    var liveNotice = document.getElementById("liveNotice");
+    var listEl = document.getElementById("participantList");
+    var TAU = Math.PI * 2;
+    var rotation = 0;
+    var spinning = false;
+
+    document.getElementById("drawParticipantsCount").textContent = fmt(list.length);
+    document.getElementById("drawTicketsCount").textContent = fmt(totalTickets);
+
+    // Le bouton n'apparaît que pour l'organisateur (lien concours.html?tirage=1),
+    // pour éviter que chaque visiteur obtienne un « gagnant » différent.
+    if (isOrganizer) {
+      liveNotice.innerHTML = "<b>Mode organisateur.</b> Lance le tirage en direct (écran partagé ou enregistré), puis passe drawState sur \"GAGNANT_DESIGNE\" avec le pseudo du gagnant.";
+      if (warnings.length) {
+        var w = document.getElementById("adminWarnings");
+        w.hidden = false;
+        w.innerHTML = "<b>À vérifier avant le tirage :</b><br>";
+        warnings.forEach(function (msg) { w.appendChild(document.createTextNode("• " + msg)); w.appendChild(document.createElement("br")); });
+      }
+    } else {
+      spinArea.hidden = true;
+    }
+
+    if (!list.length) {
+      spinBtn.disabled = true;
+      ticker.textContent = "Aucun participant validé pour l'instant";
+    }
+
+    // Segments : [début, fin) en radians, proportionnels aux tickets
+    var palette = ["#d9a441", "#ff6952", "#2aabee", "#3ecf8e", "#a77bff", "#f0c368", "#ff8fb1", "#4dd6d0"];
+    var segments = [];
+    var acc = 0;
+    list.forEach(function (p, i) {
+      var size = (p.tickets / totalTickets) * TAU;
+      segments.push({ p: p, start: acc, end: acc + size, color: palette[i % palette.length] });
+      acc += size;
+    });
+
+    // Liste à droite, triée par tickets
+    list.slice().sort(function (a, b) { return b.tickets - a.tickets; }).forEach(function (p) {
+      var row = document.createElement("div");
+      row.className = "participant-item";
+      row.dataset.pseudo = p.pseudo.toLowerCase();
+      var name = document.createElement("span");
+      name.textContent = p.pseudo;
+      var info = document.createElement("span");
+      info.innerHTML = "<b></b> <span class=\"pct\"></span>";
+      info.querySelector("b").textContent = p.tickets + (p.tickets > 1 ? " tickets" : " ticket");
+      info.querySelector(".pct").textContent = "(" + ((p.tickets / totalTickets) * 100).toFixed(1).replace(".", ",") + " %)";
+      row.appendChild(name);
+      row.appendChild(info);
+      listEl.appendChild(row);
+    });
+
+    function draw() {
+      var size = canvas.width;
+      var r = size / 2;
+      ctx.clearRect(0, 0, size, size);
+      ctx.save();
+      ctx.translate(r, r);
+      ctx.rotate(rotation);
+      if (!segments.length) {
+        ctx.fillStyle = "#151b24";
+        ctx.beginPath(); ctx.arc(0, 0, r, 0, TAU); ctx.fill();
+      }
+      segments.forEach(function (s) {
+        ctx.beginPath();
+        ctx.moveTo(0, 0);
+        ctx.arc(0, 0, r, s.start, s.end);
+        ctx.closePath();
+        ctx.fillStyle = s.color;
+        ctx.fill();
+        if (segments.length > 1) {
+          ctx.strokeStyle = "rgba(11,15,20,0.55)";
+          ctx.lineWidth = segments.length > 120 ? 1 : 3;
+          ctx.stroke();
+        }
+        // Nom écrit seulement si la part est assez grande pour être lisible
+        var arc = s.end - s.start;
+        if (arc * r * 0.62 > 34) {
+          ctx.save();
+          ctx.rotate(s.start + arc / 2);
+          ctx.textAlign = "right";
+          ctx.textBaseline = "middle";
+          ctx.fillStyle = "#14100a";
+          var fs = Math.max(18, Math.min(34, arc * r * 0.28));
+          ctx.font = "700 " + fs + "px 'Space Grotesk', system-ui, sans-serif";
+          var label = s.p.pseudo.length > 16 ? s.p.pseudo.slice(0, 15) + "…" : s.p.pseudo;
+          ctx.fillText(label, r - 26, 0);
+          ctx.restore();
+        }
+      });
+      ctx.restore();
+    }
+
+    // Participant sous le pointeur (en haut de la roue)
+    function segmentUnderPointer() {
+      var theta = ((-Math.PI / 2 - rotation) % TAU + TAU) % TAU;
+      for (var i = 0; i < segments.length; i++) {
+        if (theta >= segments[i].start && theta < segments[i].end) return segments[i];
+      }
+      return segments[segments.length - 1];
+    }
+
+    // Tirage aléatoire sécurisé, pondéré par les tickets
+    function secureRandom() {
+      if (window.crypto && window.crypto.getRandomValues) {
+        var buf = new Uint32Array(1);
+        window.crypto.getRandomValues(buf);
+        return buf[0] / 4294967296;
+      }
+      return Math.random();
+    }
+    function pickWeighted() {
+      var target = secureRandom() * totalTickets;
+      var run = 0;
+      for (var i = 0; i < list.length; i++) {
+        run += list[i].tickets;
+        if (target < run) return i;
+      }
+      return list.length - 1;
+    }
+
+    function spin() {
+      if (spinning || !segments.length) return;
+      spinning = true;
+      spinBtn.disabled = true;
+      document.querySelectorAll(".participant-item.win").forEach(function (el) { el.classList.remove("win"); });
+
+      var winIndex = pickWeighted();
+      var seg = segments[winIndex];
+      // Point d'arrivée au hasard dans la part du gagnant (en évitant les bords)
+      var margin = (seg.end - seg.start) * 0.12;
+      var landing = seg.start + margin + secureRandom() * (seg.end - seg.start - 2 * margin);
+      var base = -Math.PI / 2 - landing;
+      var current = ((rotation % TAU) + TAU) % TAU;
+      var delta = ((base - current) % TAU + TAU) % TAU;
+      var turns = 7 + Math.floor(secureRandom() * 3);
+      var startRot = rotation;
+      var endRot = rotation + delta + turns * TAU;
+      var duration = 7500 + secureRandom() * 1500;
+      var t0 = null;
+      var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (reduce) duration = 600;
+
+      function easeOut(t) { return 1 - Math.pow(1 - t, 4); }
+      function frame(ts) {
+        if (t0 === null) t0 = ts;
+        var t = Math.min(1, (ts - t0) / duration);
+        rotation = startRot + (endRot - startRot) * easeOut(t);
+        draw();
+        ticker.textContent = segmentUnderPointer().p.pseudo;
+        if (t < 1) {
+          requestAnimationFrame(frame);
+        } else {
+          spinning = false;
+          spinBtn.disabled = false;
+          spinBtn.textContent = "🎲 Relancer (nouveau tirage)";
+          showWinner(seg.p);
+        }
+      }
+      requestAnimationFrame(frame);
+    }
+
+    function showWinner(p) {
+      var row = listEl.querySelector('[data-pseudo="' + CSS.escape(p.pseudo.toLowerCase()) + '"]');
+      if (row) { row.classList.add("win"); row.scrollIntoView({ block: "nearest", behavior: "smooth" }); }
+      ticker.textContent = "🏆 " + p.pseudo;
+      var now = new Date();
+      var stamp = now.toLocaleDateString("fr-FR") + " à " + now.toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit", second: "2-digit" });
+      document.getElementById("resultName").textContent = p.pseudo;
+      document.getElementById("resultOdds").textContent =
+        p.tickets + (p.tickets > 1 ? " tickets" : " ticket") + " sur " + fmt(totalTickets) +
+        " (" + ((p.tickets / totalTickets) * 100).toFixed(1).replace(".", ",") + " % de chances) · " + list.length + " participants";
+      document.getElementById("resultTime").textContent = "Tirage effectué le " + stamp;
+      document.getElementById("resultOverlay").classList.add("show");
+      confetti();
+
+      document.getElementById("copyAnnounceBtn").onclick = function () {
+        var txt = "🏆 RÉSULTAT DU CONCOURS 1 500 MEMBRES 🏆\n\n" +
+          "Félicitations " + p.pseudo + " ! Tu gagnes une paire ou une doudoune au choix 🎉\n\n" +
+          "⏳ Tu as 24 h pour m'écrire en DM avec : ton choix (Paire ou Doudoune), ta taille et ta livraison (Option A : à ton adresse / Option B : point relais).\n\n" +
+          "Tirage pondéré effectué le " + stamp + " entre " + list.length + " participants (" + totalTickets + " tickets).\n" +
+          "Le lot est envoyé après confirmation définitive des commandes.";
+        if (navigator.clipboard) {
+          navigator.clipboard.writeText(txt).then(function () { showToast("Annonce copiée, colle-la sur Telegram"); });
+        } else {
+          window.prompt("Copie l'annonce :", txt);
+        }
+      };
+    }
+
+    function confetti() {
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      var colors = ["#d9a441", "#ff6952", "#f0c368", "#3ecf8e", "#2aabee", "#ffffff"];
+      for (var i = 0; i < 120; i++) {
+        var c = document.createElement("div");
+        c.className = "confetti";
+        c.style.left = Math.random() * 100 + "vw";
+        c.style.background = colors[i % colors.length];
+        c.style.animationDuration = 2.4 + Math.random() * 2.4 + "s";
+        c.style.animationDelay = Math.random() * 0.6 + "s";
+        c.style.opacity = String(0.7 + Math.random() * 0.3);
+        document.body.appendChild(c);
+        setTimeout(function (el) { return function () { el.remove(); }; }(c), 5600);
+      }
+    }
+
+    document.getElementById("closeResultBtn").addEventListener("click", function () {
+      document.getElementById("resultOverlay").classList.remove("show");
+    });
+    document.getElementById("resultOverlay").addEventListener("click", function (e) {
+      if (e.target === this) this.classList.remove("show");
+    });
+    spinBtn.addEventListener("click", spin);
+
+    draw();
+    if (segments.length) ticker.textContent = segmentUnderPointer().p.pseudo;
+    // Redessine quand la police est chargée (noms plus nets)
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(draw);
+  }
+})();
+</script>
+</body>
+</html>
