@@ -32,7 +32,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@700&display=swap">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=2">
 
 <script type="application/ld+json">
 {
@@ -62,6 +62,7 @@
 </head>
 <body>
 <a class="skip-link" href="#accueil">Aller au contenu</a>
+<a class="contest-strip" href="concours.html#etapes">🎁 Concours 1 500 membres : une paire ou une doudoune à gagner · <span>Je participe</span></a>
 
 <header class="site-header">
   <div class="wrap header-inner">
@@ -72,7 +73,7 @@
     <nav class="main-nav" aria-label="Navigation principale">
       <a href="#selections">Sélections</a>
       <a href="#codes">Codes promo</a>
-      <a href="concours.html" class="nav-contest">🎁 Concours 1 500</a>
+      <a href="concours.html" class="nav-contest">🎁 Concours : je participe</a>
       <a href="#faq">FAQ</a>
       <a href="#contact">Contact</a>
     </nav>
@@ -91,18 +92,33 @@
 
 <main>
 
-  <!-- ================= HÉROS ================= -->
-  <section id="accueil" class="hero">
-    <div class="wrap hero-grid">
-      <div class="reveal">
+  <!-- ================= CONCOURS (mise en avant) ================= -->
+  <section id="accueil" class="home-contest">
+    <div class="wrap">
+      <div class="contest-card">
+        <div class="tag">🎁 Grand concours · gratuit</div>
+        <div class="prize-emojis" aria-hidden="true" style="margin-top:4px">👟 🧥</div>
+        <h1>Gagne une <span class="gradient-text">paire</span> ou une <span class="gradient-text">doudoune</span></h1>
+        <p style="font-size:1.05rem">Pour fêter les <b>1 500 membres</b> du canal Telegram. Inscription en 1 minute.</p>
+        <a class="btn btn-primary big-cta" href="concours.html#etapes" style="margin:10px 0 4px">🎟️ JE PARTICIPE</a>
+        <div class="progress" style="text-align:left;margin-top:22px">
+          <div class="progress-top"><span><b data-members>—</b> membres</span><span>objectif <span data-target>1 500</span></span></div>
+          <div class="progress-track"><div class="progress-fill"></div></div>
+          <div class="progress-bottom"><span data-pct>0 %</span><span>tirage dans <span data-left>—</span> membres</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= PRÉSENTATION HACOO ================= -->
+  <section class="hero" style="padding-top:24px">
+    <div class="wrap">
+      <div class="reveal" style="max-width:720px">
         <div class="eyebrow"><span class="dot"></span>Sélection Hacoo mise à jour chaque jour</div>
-        <h1>Les bons plans Hacoo, <span class="gradient-text">triés à la main.</span></h1>
+        <h2>Les bons plans Hacoo, <span class="gradient-text">triés à la main.</span></h2>
         <p class="lede">Frbonplan repère, vérifie et partage les meilleures offres Hacoo sur le canal Telegram <b>promohacoo</b>. Des codes qui marchent, une sélection claire, zéro fausse promesse.</p>
         <div class="btn-row">
-          <a class="btn btn-tg" href="https://t.me/promohacoo" target="_blank" rel="noopener">
-            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9.8 15.2 9.4 20c.6 0 .9-.3 1.2-.6l2.9-2.8 6 4.4c1.1.6 1.9.3 2.2-1L24 4.7c.4-1.6-.6-2.3-1.7-1.9L1.2 11c-1.5.6-1.5 1.5-.3 1.9l5.4 1.7L18.9 6.7c.6-.4 1.1-.2.7.2L9.8 15.2Z"/></svg>
-            Rejoindre le canal Telegram
-          </a>
+          <a class="btn btn-tg" href="https://t.me/promohacoo" target="_blank" rel="noopener">✈️ Rejoindre le canal Telegram</a>
           <a class="btn btn-ghost" href="https://www.hacoo.pl/@frbonplan" target="_blank" rel="noopener">🛍️ Ma page Hacoo</a>
         </div>
         <div class="microtrust">
@@ -110,19 +126,6 @@
           <span>Paiement directement sur Hacoo</span>
           <span>Codes vérifiés avant publication</span>
         </div>
-      </div>
-
-      <!-- Carte concours -->
-      <div class="contest-card reveal">
-        <div class="tag">🎁 Grand concours</div>
-        <h2>On fête les <span class="gradient-text">1 500 membres</span></h2>
-        <p>À gagner : <b>une paire ou une doudoune au choix</b> parmi la sélection du canal. Participation gratuite, tickets bonus pour les acheteurs.</p>
-        <div class="progress">
-          <div class="progress-top"><span><b data-members>—</b> membres</span><span>objectif <span data-target>1 500</span></span></div>
-          <div class="progress-track"><div class="progress-fill"></div></div>
-          <div class="progress-bottom"><span data-pct>0 %</span><span>encore <span data-left>—</span> membres</span></div>
-        </div>
-        <a class="btn btn-primary btn-block" href="concours.html">Voir le concours et participer →</a>
       </div>
     </div>
   </section>
@@ -311,12 +314,12 @@
 
 <!-- Barre d'action mobile -->
 <div class="mobile-cta">
-  <a class="btn btn-primary" href="concours.html">🎁 Concours</a>
+  <a class="btn btn-primary" href="concours.html#etapes">🎟️ Je participe</a>
   <a class="btn btn-tg" href="https://t.me/promohacoo" target="_blank" rel="noopener">✈️ Telegram</a>
 </div>
 
 <script src="concours-config.js"></script>
-<script src="site.js"></script>
+<script src="site.js?v=2"></script>
 <script>
   fillContestProgress();
   applyConfigLinks();

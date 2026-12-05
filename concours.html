@@ -28,7 +28,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@700&display=swap">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=2">
 
 <!-- Google Analytics 4 -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-X63CVF6T6L"></script>
@@ -64,7 +64,7 @@
     <button class="menu-toggle" id="menuToggle" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="mobileNav">☰</button>
   </div>
   <nav class="mobile-nav" id="mobileNav" aria-label="Menu mobile">
-    <a href="#participer" class="nav-contest">🎟️ Participer au concours</a>
+    <a href="#etapes" class="nav-contest">🎟️ Je participe</a>
     <a href="#reglement">📜 Règlement</a>
     <a href="index.html#selections">🛍️ Sélections &amp; bons plans Hacoo</a>
     <a href="index.html#codes">🎟️ Codes promo</a>
@@ -103,32 +103,24 @@
   <section class="contest-hero">
     <div class="wrap">
       <div id="stateBadge" class="state-badge"><i></i>Concours en cours</div>
-      <h1 style="margin-top:16px">Concours des <span class="gradient-text">1 500 membres</span></h1>
-      <p class="lede">Pour fêter les 1 500 membres du canal Telegram <b>promohacoo</b>, un membre gagne son lot. Participation gratuite, et des tickets bonus pour celles et ceux qui commandent via mes liens frbonplan.</p>
+      <div class="prize-emojis" aria-hidden="true">👟 🧥</div>
+      <h1 class="contest-title">Gagne une <span class="gradient-text">paire</span> ou une <span class="gradient-text">doudoune</span></h1>
+      <p class="lede">Le grand concours des <b>1 500 membres</b> du canal Telegram promohacoo. <b>Gratuit</b>, inscription en 1 minute.</p>
 
-      <div class="prize-row">
-        <div class="prize"><span>👟</span>Une paire</div>
-        <div class="prize-or">ou</div>
-        <div class="prize"><span>🧥</span>Une doudoune</div>
+      <div class="btn-row" id="heroButtons" style="justify-content:center;margin:22px 0 8px">
+        <a class="btn btn-primary big-cta" href="#etapes">🎟️ JE PARTICIPE</a>
       </div>
-      <p style="font-size:0.88rem;color:var(--text-dim)">Au choix du gagnant, parmi la sélection du canal.</p>
 
-      <div class="card" style="max-width:640px;margin:24px auto 0;text-align:left">
-        <div class="progress" style="margin-top:0">
+      <div class="card" style="max-width:640px;margin:22px auto 0;text-align:left">
+        <div class="progress" style="margin:0">
           <div class="progress-top"><span><b data-members>—</b> membres</span><span>objectif <span data-target>1 500</span></span></div>
           <div class="progress-track"><div class="progress-fill"></div></div>
-          <div class="progress-bottom"><span data-pct>0 %</span><span id="leftLabel">encore <span data-left>—</span> membres avant le tirage</span></div>
+          <div class="progress-bottom"><span data-pct>0 %</span><span id="leftLabel">tirage dans <span data-left>—</span> membres</span></div>
         </div>
-        <div class="stat-tiles">
-          <div class="stat-tile"><b data-members>—</b><span>membres</span></div>
-          <div class="stat-tile"><b id="statParticipants">0</b><span>participants validés</span></div>
-          <div class="stat-tile"><b id="statTickets">0</b><span>tickets validés</span></div>
+        <div class="stat-tiles" hidden>
+          <div class="stat-tile"><b id="statParticipants">0</b><span>participants</span></div>
+          <div class="stat-tile"><b id="statTickets">0</b><span>tickets</span></div>
         </div>
-      </div>
-
-      <div class="btn-row" id="heroButtons" style="justify-content:center;margin-top:24px">
-        <a class="btn btn-primary" href="#participer">🎟️ Comment participer</a>
-        <a class="btn btn-tg" data-link="channel" href="https://t.me/promohacoo" target="_blank" rel="noopener">✈️ Rejoindre le canal</a>
       </div>
     </div>
   </section>
@@ -164,75 +156,80 @@
     </div>
   </section>
 
-  <!-- ================= CONDITIONS ================= -->
+  <!-- ================= PARTICIPER EN 3 ÉTAPES ================= -->
+  <section id="etapes" class="etapes">
+    <div class="wrap">
+      <div class="section-head center">
+        <div class="eyebrow" style="justify-content:center">C'est gratuit</div>
+        <h2>Participe en 3 étapes</h2>
+        <p>Fais les 3 étapes dans l'ordre. À la fin, tu as ton ticket. ✅</p>
+      </div>
+
+      <div class="big-steps">
+        <div class="big-step">
+          <div class="big-num">1</div>
+          <div class="big-body">
+            <h3>Rejoins le canal Telegram</h3>
+            <p>Le canal des bons plans Hacoo : <b>promohacoo</b>.</p>
+            <a class="btn btn-tg btn-block" data-link="channel" href="https://t.me/promohacoo" target="_blank" rel="noopener">✈️ Rejoindre le canal</a>
+          </div>
+        </div>
+        <div class="big-step">
+          <div class="big-num">2</div>
+          <div class="big-body">
+            <h3>Abonne-toi sur TikTok et partage le canal</h3>
+            <p>Suis <b>@frbonplan</b> puis envoie le canal à tes amis.</p>
+            <div class="two-btns">
+              <a class="btn btn-ghost" data-link="tiktok" href="https://www.tiktok.com/@frbonplan" target="_blank" rel="noopener">🎵 TikTok</a>
+              <button class="btn btn-ghost" id="shareBtn" type="button">🔗 Partager</button>
+            </div>
+          </div>
+        </div>
+        <div class="big-step highlight">
+          <div class="big-num">3</div>
+          <div class="big-body">
+            <h3>Inscris-toi au tirage</h3>
+            <p data-form-only>Remplis le formulaire avec ton pseudo Telegram. 1 minute, c'est tout.</p>
+            <p data-dm-only>Envoie-moi ton pseudo Telegram en DM.</p>
+            <a class="btn btn-primary btn-block" data-form-only data-link="form" href="#" target="_blank" rel="noopener">📝 M'inscrire maintenant</a>
+            <a class="btn btn-primary btn-block" data-dm-only data-link="dm" href="https://t.me/promohacoo" target="_blank" rel="noopener">📩 M'inscrire en DM</a>
+          </div>
+        </div>
+      </div>
+      <p class="done-line">🎉 C'est fait ! Tu as <b>1 ticket</b> pour le tirage.</p>
+    </div>
+  </section>
+
+  <!-- ================= BONUS ACHETEURS ================= -->
   <section id="participer">
     <div class="wrap">
-      <div class="section-head reveal">
-        <div class="eyebrow">Conditions de participation</div>
-        <h2>Comment obtenir tes tickets</h2>
-        <p>Plus tu as de tickets, plus ta part de la roue est grande. Une personne = un pseudo Telegram.</p>
-      </div>
-
-      <div class="grid grid-2">
-        <!-- Participation de base -->
-        <div class="card reveal">
-          <div class="icon-bubble">🎟️</div>
-          <h3>Participation de base — gratuite</h3>
-          <p><b style="color:var(--gold-soft)">= 1 ticket</b> si tu remplis les 3 conditions :</p>
-          <ul class="check-list">
-            <li>Être abonné au canal Telegram <b>t.me/promohacoo</b></li>
-            <li>Être abonné au TikTok <b>frbonplan</b></li>
-            <li>Avoir partagé le canal</li>
-          </ul>
-          <div class="btn-row" style="margin-top:18px">
-            <a class="btn btn-tg" data-link="channel" href="https://t.me/promohacoo" target="_blank" rel="noopener">✈️ Canal Telegram</a>
-            <a class="btn btn-ghost" data-link="tiktok" href="https://www.tiktok.com/@frbonplan" target="_blank" rel="noopener">🎵 TikTok frbonplan</a>
-            <button class="btn btn-ghost" id="shareBtn" type="button">🔗 Partager le canal</button>
-          </div>
+      <div class="card bonus-card">
+        <div class="section-head center" style="margin-bottom:20px">
+          <div class="eyebrow" style="justify-content:center">Bonus</div>
+          <h2>Tu as commandé sur Hacoo ? Jusqu'à <span class="gradient-text">25 tickets</span></h2>
+          <p>Avec mes liens <b>frbonplan</b>. Les anciennes et les nouvelles commandes comptent.</p>
         </div>
-
-        <!-- Multiplicateurs -->
-        <div class="card reveal">
-          <div class="icon-bubble">🚀</div>
-          <h3>Multiplicateurs acheteurs</h3>
-          <p>Commandes passées via mes liens <b>frbonplan</b>. <b>Les anciennes et les nouvelles commandes sont acceptées.</b></p>
-          <div class="ticket-table">
-            <div class="ticket-row"><span>1 commande validée</span><span class="t-count">1 ticket</span></div>
-            <div class="ticket-row hot"><span>2 ou 3 commandes validées</span><span class="t-count">15 tickets</span></div>
-            <div class="ticket-row hot"><span>Plus de 3 commandes validées</span><span class="t-count">25 tickets</span></div>
-          </div>
-          <p style="font-size:0.84rem;margin:12px 0 0;color:var(--text-dim)">Ton nombre de tickets correspond au palier atteint (il ne s'additionne pas aux paliers précédents).</p>
+        <div class="ticket-table" style="max-width:560px;margin:0 auto">
+          <div class="ticket-row"><span>1 commande</span><span class="t-count">1 ticket</span></div>
+          <div class="ticket-row hot"><span>2 ou 3 commandes</span><span class="t-count">15 tickets</span></div>
+          <div class="ticket-row hot"><span>Plus de 3 commandes</span><span class="t-count">25 tickets</span></div>
         </div>
-      </div>
-
-      <!-- Procédure de validation -->
-      <div class="card reveal" style="margin-top:16px">
-        <div class="grid grid-2" style="align-items:center">
-          <div>
-            <div class="icon-bubble">📸</div>
-            <h3>Faire valider mes commandes</h3>
-            <ol style="color:var(--text-soft);padding-left:20px;margin:0 0 6px">
-              <li>Fais une capture d'écran de chaque commande, avec le <b>numéro de commande (Order No) bien visible</b>.</li>
-              <li>Envoie-les-moi en DM sur Telegram avec ton pseudo Telegram.</li>
-              <li>Je vérifie chaque commande à la main dans mon tableau de bord <b>Hacoo Affiliate Program › Order Records</b>, puis je t'ajoute à la liste avec ton nombre de tickets.</li>
-            </ol>
-          </div>
-          <div>
-            <a class="btn btn-tg btn-block" data-link="dm" href="https://t.me/promohacoo" target="_blank" rel="noopener">📩 Envoyer mes captures en DM</a>
-            <p style="font-size:0.84rem;margin:10px 0 0;text-align:center;color:var(--text-dim)">Seules les commandes retrouvées dans mes Order Records sont comptées.</p>
-          </div>
+        <p style="text-align:center;margin:18px auto 0;max-width:560px">👉 Mets tes <b>numéros de commande (Order No)</b> dans le formulaire de l'étape 3. Je vérifie chaque commande dans mon tableau de bord Hacoo.</p>
+        <div style="text-align:center;margin-top:16px">
+          <a class="btn btn-primary" data-form-only data-link="form" href="#" target="_blank" rel="noopener">📝 Ajouter mes commandes</a>
+          <a class="btn btn-tg" data-dm-only data-link="dm" href="https://t.me/promohacoo" target="_blank" rel="noopener">📩 Envoyer mes commandes en DM</a>
         </div>
       </div>
     </div>
   </section>
 
+
   <!-- ================= RÈGLEMENT ================= -->
   <section id="reglement">
     <div class="wrap">
-      <div class="card rules reveal">
-        <div class="eyebrow" style="color:#ff8b78">Règlement</div>
-        <h2>Règles anti-abus &amp; remise du lot</h2>
-        <ol>
+      <details class="card rules">
+        <summary><span class="eyebrow" style="color:#ff8b78;margin:0">Règlement</span><b>Voir les règles anti-abus et la remise du lot</b></summary>
+        <ol style="margin-top:16px">
           <li>Toute commande <b>annulée, retournée ou remboursée</b> entraîne la disqualification immédiate et l'annulation de tous les tickets du participant.</li>
           <li>Les <b>mini-commandes fictives</b> (passées uniquement pour gonfler le nombre de tickets) sont disqualifiées.</li>
           <li>Seules les commandes passées via les liens frbonplan et retrouvées dans le tableau de bord Hacoo Affiliate Program (Order Records) sont validées.</li>
@@ -245,7 +242,7 @@
           <div><b>📍 Option B</b><br>Livraison en point relais</div>
         </div>
         <p style="font-size:0.84rem;margin:16px 0 0;color:var(--text-dim)">Concours organisé par Frbonplan, indépendamment de Hacoo, TikTok et Telegram, qui ne le parrainent pas et n'en sont pas responsables. Participation de base gratuite, sans obligation d'achat.</p>
-      </div>
+      </details>
     </div>
   </section>
 
@@ -281,7 +278,7 @@
 
 <!-- Barre d'action mobile -->
 <div class="mobile-cta">
-  <a class="btn btn-primary" href="#participer">🎟️ Participer</a>
+  <a class="btn btn-primary" href="#etapes">🎟️ Je participe</a>
   <a class="btn btn-tg" data-link="dm" href="https://t.me/promohacoo" target="_blank" rel="noopener">📩 DM</a>
 </div>
 
@@ -305,7 +302,7 @@
   </div>
 </div>
 
-<script src="site.js"></script>
+<script src="site.js?v=2"></script>
 <script>
 (function () {
   "use strict";
@@ -345,6 +342,11 @@
   /* ---------- Chiffres affichés ---------- */
   fillContestProgress();
   applyConfigLinks();
+  var FORM = typeof formulaireInscription === "string" ? formulaireInscription.trim() : "";
+  document.querySelectorAll("[data-form-only]").forEach(function (el) {
+    if (FORM) { if (el.matches("a[data-link='form']")) el.href = FORM; } else { el.hidden = true; }
+  });
+  document.querySelectorAll("[data-dm-only]").forEach(function (el) { if (FORM) el.hidden = true; });
   document.getElementById("statParticipants").textContent = fmt(list.length);
   document.getElementById("statTickets").textContent = fmt(totalTickets);
   if (typeof currentMembers !== "undefined" && typeof targetMembers !== "undefined" && currentMembers >= targetMembers) {
@@ -376,13 +378,17 @@
     document.getElementById("officialWinnerName").textContent = WINNER || "Gagnant annoncé sur Telegram";
     winnerSection.hidden = false;
     document.getElementById("heroButtons").hidden = true;
+    document.getElementById("etapes").hidden = true;
+    document.getElementById("participer").hidden = true;
     document.title = "🏆 Gagnant : " + (WINNER || "annoncé") + " — Concours 1 500 membres Frbonplan";
   } else if (STATE === "TIRAGE_OUVERT") {
     badge.className = "state-badge live";
     badge.innerHTML = "<i></i>Tirage en cours";
     drawSection.hidden = false;
     document.getElementById("heroButtons").innerHTML =
-      '<a class="btn btn-primary" href="#drawSection">🎡 Voir la roue du tirage</a>';
+      '<a class="btn btn-primary big-cta" href="#drawSection">🎡 VOIR LE TIRAGE</a>';
+    document.getElementById("etapes").hidden = true;
+    document.getElementById("participer").hidden = true;
     initDraw();
   } else {
     badge.className = "state-badge";

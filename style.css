@@ -342,3 +342,52 @@ section { padding: 64px 0; }
 @keyframes fall { to { transform: translateY(110vh) rotate(720deg); } }
 
 [hidden] { display: none !important; }
+
+/* =====================================================================
+   CONCOURS — mise en avant (v2)
+   ===================================================================== */
+.big-cta {
+  min-height: 64px; padding: 16px 40px; font-size: 1.15rem; letter-spacing: 0.04em;
+  width: 100%; max-width: 420px;
+  animation: ctaPulse 2.4s ease-in-out infinite;
+}
+@keyframes ctaPulse {
+  0%, 100% { box-shadow: 0 10px 26px rgba(232, 138, 18, 0.32), 0 0 0 0 rgba(240, 195, 104, 0.45); }
+  50% { box-shadow: 0 10px 26px rgba(232, 138, 18, 0.32), 0 0 0 14px rgba(240, 195, 104, 0); }
+}
+.prize-emojis { font-size: clamp(3rem, 14vw, 4.6rem); line-height: 1; margin: 18px 0 8px; }
+.contest-title { font-size: clamp(2.2rem, 9vw, 4rem); }
+
+.big-steps { display: grid; gap: 14px; max-width: 720px; margin: 0 auto; }
+.big-step {
+  display: flex; gap: 16px; align-items: flex-start; padding: 20px;
+  border-radius: var(--radius-lg); background: linear-gradient(180deg, var(--card-2), var(--card)); border: 1px solid var(--border);
+}
+.big-step.highlight { border: 2px solid var(--gold); box-shadow: 0 0 40px rgba(217, 164, 65, 0.15); }
+.big-num {
+  flex-shrink: 0; width: 48px; height: 48px; border-radius: 50%; display: grid; place-items: center;
+  font-family: var(--font-title); font-weight: 700; font-size: 1.4rem; color: #1a0f00;
+  background: linear-gradient(135deg, var(--gold-soft), var(--gold));
+}
+.big-body { flex: 1; min-width: 0; }
+.big-body h3 { font-size: 1.2rem; margin-bottom: 4px; }
+.big-body p { margin-bottom: 12px; }
+.two-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.two-btns .btn { padding: 12px 10px; }
+.done-line { text-align: center; font-size: 1.1rem; color: var(--text); margin: 22px 0 0; }
+.bonus-card { padding: 30px 20px; border-color: rgba(217, 164, 65, 0.4); }
+
+.rules summary { list-style: none; cursor: pointer; display: grid; gap: 6px; }
+.rules summary::-webkit-details-marker { display: none; }
+.rules summary b::after { content: " ▾"; color: var(--gold-soft); }
+.rules[open] summary b::after { content: " ▴"; }
+
+/* Accueil : bandeau concours en haut */
+.contest-strip {
+  display: block; text-align: center; text-decoration: none; padding: 10px 16px; font-weight: 700; font-size: 0.92rem;
+  background: linear-gradient(90deg, #d16f0a, var(--gold), #d16f0a); color: #1a0f00;
+}
+.contest-strip span { text-decoration: underline; }
+.home-contest { padding: 36px 0 28px; text-align: center; }
+.home-contest .contest-card { max-width: 720px; margin: 0 auto; padding: 30px 22px; }
+.home-contest .contest-card h1 { font-size: clamp(2rem, 8.5vw, 3.4rem); margin-bottom: 10px; }
