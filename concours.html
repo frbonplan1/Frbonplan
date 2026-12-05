@@ -128,7 +128,6 @@
 
       <div class="btn-row" id="heroButtons" style="justify-content:center;margin-top:24px">
         <a class="btn btn-primary" href="#participer">🎟️ Comment participer</a>
-        <a class="btn btn-ghost" data-form-only data-link="form" href="#" target="_blank" rel="noopener">📝 M'inscrire</a>
         <a class="btn btn-tg" data-link="channel" href="https://t.me/promohacoo" target="_blank" rel="noopener">✈️ Rejoindre le canal</a>
       </div>
     </div>
@@ -206,23 +205,21 @@
         </div>
       </div>
 
-      <!-- Procédure d'inscription et de validation -->
+      <!-- Procédure de validation -->
       <div class="card reveal" style="margin-top:16px">
         <div class="grid grid-2" style="align-items:center">
           <div>
-            <div class="icon-bubble">📝</div>
-            <h3>M'inscrire et faire valider mes commandes</h3>
+            <div class="icon-bubble">📸</div>
+            <h3>Faire valider mes commandes</h3>
             <ol style="color:var(--text-soft);padding-left:20px;margin:0 0 6px">
-              <li data-form-only>Remplis le <b>formulaire d'inscription</b> (1 minute) avec ton pseudo Telegram, ton pseudo TikTok et, si tu as commandé, tes <b>numéros de commande (Order No)</b>.</li>
-              <li data-dm-only>Envoie-moi en DM sur Telegram ton pseudo et une capture de chaque commande avec le <b>numéro de commande (Order No) bien visible</b>.</li>
-              <li>Chaque numéro est comparé à mon tableau de bord <b>Hacoo Affiliate Program › Order Records</b>. Seules les commandes retrouvées sont comptées.</li>
-              <li>Ton nombre de tickets est calculé selon le palier atteint, puis ajouté à la liste du tirage.</li>
+              <li>Fais une capture d'écran de chaque commande, avec le <b>numéro de commande (Order No) bien visible</b>.</li>
+              <li>Envoie-les-moi en DM sur Telegram avec ton pseudo Telegram.</li>
+              <li>Je vérifie chaque commande à la main dans mon tableau de bord <b>Hacoo Affiliate Program › Order Records</b>, puis je t'ajoute à la liste avec ton nombre de tickets.</li>
             </ol>
           </div>
           <div>
-            <a class="btn btn-primary btn-block" data-form-only data-link="form" href="#" target="_blank" rel="noopener">📝 M'inscrire au concours</a>
-            <a class="btn btn-tg btn-block" data-dm-only data-link="dm" href="https://t.me/promohacoo" target="_blank" rel="noopener">📩 Envoyer mes captures en DM</a>
-            <p style="font-size:0.84rem;margin:10px 0 0;text-align:center;color:var(--text-dim)">Une seule inscription par personne. Une question ? <a data-link="dm" href="https://t.me/promohacoo" target="_blank" rel="noopener" style="color:var(--gold-soft)">Écris-moi en DM</a>.</p>
+            <a class="btn btn-tg btn-block" data-link="dm" href="https://t.me/promohacoo" target="_blank" rel="noopener">📩 Envoyer mes captures en DM</a>
+            <p style="font-size:0.84rem;margin:10px 0 0;text-align:center;color:var(--text-dim)">Seules les commandes retrouvées dans mes Order Records sont comptées.</p>
           </div>
         </div>
       </div>
@@ -348,11 +345,6 @@
   /* ---------- Chiffres affichés ---------- */
   fillContestProgress();
   applyConfigLinks();
-  var FORM = typeof formulaireInscription === "string" ? formulaireInscription.trim() : "";
-  document.querySelectorAll("[data-form-only]").forEach(function (el) {
-    if (FORM) { if (el.matches("a[data-link='form']")) el.href = FORM; } else { el.hidden = true; }
-  });
-  document.querySelectorAll("[data-dm-only]").forEach(function (el) { if (FORM) el.hidden = true; });
   document.getElementById("statParticipants").textContent = fmt(list.length);
   document.getElementById("statTickets").textContent = fmt(totalTickets);
   if (typeof currentMembers !== "undefined" && typeof targetMembers !== "undefined" && currentMembers >= targetMembers) {
