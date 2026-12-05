@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://frbonplan.github.io/Frbonplan/sitemap.xml
+Sitemap: https://frbonplan1.github.io/Frbonplan/sitemap.xml
