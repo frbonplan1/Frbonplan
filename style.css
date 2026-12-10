@@ -433,3 +433,4 @@ section { padding: 64px 0; }
 .tl-ico { font-size: 1.8rem; }
 #faq-concours .faq { max-width: 720px; }
 .mobile-cta #nextStepBtn { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.only-line { display: inline-block; margin-top: 4px; padding: 10px 16px; border-radius: 12px; background: rgba(62, 207, 142, 0.1); border: 1px solid rgba(62, 207, 142, 0.35); color: var(--text) !important; font-size: 1rem; }

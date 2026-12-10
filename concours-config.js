@@ -5,8 +5,10 @@
    Modifie uniquement les valeurs ci-dessous, puis push sur GitHub.
    ===================================================================== */
 
-// 1) Nombre de membres actuels du canal Telegram, et objectif
-const currentMembers = 1362;
+// 1) Nombre de membres : il se met à jour TOUT SEUL (fichier membres.json,
+//    actualisé par GitHub toutes les 30 min). Le chiffre ci-dessous ne sert
+//    que de secours si la mise à jour automatique ne répond pas.
+const currentMembers = 1386;
 const targetMembers = 1500;
 
 // 2) État de la page concours :

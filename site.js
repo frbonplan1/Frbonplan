@@ -81,16 +81,24 @@
     revealEls.forEach(function (el) { el.classList.add("in"); });
   }
 
-  /* ---------- Compteur concours (lit concours-config.js) ---------- */
-  window.fillContestProgress = function () {
-    if (typeof currentMembers === "undefined" || typeof targetMembers === "undefined") return;
-    var pct = Math.max(0, Math.min(100, Math.round((currentMembers / targetMembers) * 100)));
-    var left = Math.max(0, targetMembers - currentMembers);
-    var fmt = function (n) { return Number(n).toLocaleString("fr-FR"); };
-    document.querySelectorAll("[data-members]").forEach(function (el) { el.textContent = fmt(currentMembers); });
-    document.querySelectorAll("[data-target]").forEach(function (el) { el.textContent = fmt(targetMembers); });
-    document.querySelectorAll("[data-left]").forEach(function (el) { el.textContent = fmt(left); });
+  /* ---------- Compteur concours ----------
+     1) affiche tout de suite la valeur de secours (currentMembers dans concours-config.js)
+     2) puis lit membres.json, mis à jour automatiquement par GitHub toutes les 30 min */
+  var fmtNum = function (n) { return Number(n).toLocaleString("fr-FR"); };
+  window.liveMembers = null;
+
+  window.fillContestProgress = function (m) {
+    if (typeof targetMembers === "undefined") return;
+    var members = typeof m === "number" ? m : (typeof currentMembers !== "undefined" ? currentMembers : 0);
+    var pct = Math.max(0, Math.min(100, Math.round((members / targetMembers) * 100)));
+    var left = Math.max(0, targetMembers - members);
+    document.querySelectorAll("[data-members]").forEach(function (el) { el.textContent = fmtNum(members); });
+    document.querySelectorAll("[data-target]").forEach(function (el) { el.textContent = fmtNum(targetMembers); });
+    document.querySelectorAll("[data-left]").forEach(function (el) { el.textContent = fmtNum(left); });
     document.querySelectorAll("[data-pct]").forEach(function (el) { el.textContent = pct + " %"; });
+    document.querySelectorAll("[data-left-wrap]").forEach(function (el) {
+      if (left === 0) el.textContent = "Objectif atteint 🎉 tirage imminent";
+    });
     var fills = document.querySelectorAll(".progress-fill");
     requestAnimationFrame(function () {
       setTimeout(function () { fills.forEach(function (f) { f.style.width = pct + "%"; }); }, 150);
@@ -99,8 +107,33 @@
       t.setAttribute("role", "progressbar");
       t.setAttribute("aria-valuemin", "0");
       t.setAttribute("aria-valuemax", String(targetMembers));
-      t.setAttribute("aria-valuenow", String(currentMembers));
+      t.setAttribute("aria-valuenow", String(members));
     });
+  };
+
+  window.loadLiveMembers = function () {
+    if (!window.fetch) return;
+    fetch("membres.json?t=" + Date.now(), { cache: "no-store" })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (d) {
+        if (!d || typeof d.members !== "number" || d.members <= 0) return;
+        window.liveMembers = d.members;
+        window.fillContestProgress(d.members);
+        var when = d.updated ? new Date(d.updated) : null;
+        document.querySelectorAll("[data-live]").forEach(function (el) {
+          el.hidden = false;
+          if (when && !isNaN(when)) {
+            el.title = "Mis à jour le " + when.toLocaleDateString("fr-FR") + " à " + when.toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" });
+          }
+        });
+      })
+      .catch(function () {});
+  };
+
+  window.startLiveMembers = function () {
+    window.fillContestProgress();
+    window.loadLiveMembers();
+    setInterval(window.loadLiveMembers, 5 * 60 * 1000);
   };
 
   /* ---------- Liens Telegram / TikTok depuis la config ---------- */
