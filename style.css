@@ -434,3 +434,18 @@ section { padding: 64px 0; }
 #faq-concours .faq { max-width: 720px; }
 .mobile-cta #nextStepBtn { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .only-line { display: inline-block; margin-top: 4px; padding: 10px 16px; border-radius: 12px; background: rgba(62, 207, 142, 0.1); border: 1px solid rgba(62, 207, 142, 0.35); color: var(--text) !important; font-size: 1rem; }
+
+/* ---------- Échelle des tickets (haut de page) ---------- */
+.ladder { max-width: 640px; margin: 22px auto 0; padding: 16px 14px; border-radius: var(--radius-lg); background: linear-gradient(160deg, rgba(217,164,65,.12), rgba(255,105,82,.08)); border: 1px solid rgba(217, 164, 65, 0.45); text-align: center; }
+.ladder-title { font-family: var(--font-title); font-weight: 700; font-size: 1.05rem; margin-bottom: 12px; color: var(--text); }
+.ladder-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; align-items: end; }
+.rung { display: grid; gap: 0; padding: 10px 4px; border-radius: 14px; background: #0d1218; border: 1px solid var(--border); }
+.rung b { font-family: var(--font-title); font-size: 1.5rem; line-height: 1.1; color: var(--text); }
+.rung span { font-size: 0.72rem; color: var(--text-dim); }
+.rung small { margin-top: 4px; font-size: 0.72rem; font-weight: 600; color: var(--text-soft); line-height: 1.25; }
+.rung.hot { padding-top: 18px; border-color: rgba(217, 164, 65, 0.6); }
+.rung.hot b { color: var(--gold-soft); font-size: 1.9rem; }
+.rung.max { padding-top: 28px; border: 2px solid var(--coral); background: rgba(255, 105, 82, 0.1); box-shadow: 0 0 24px rgba(255, 105, 82, 0.25); }
+.rung.max b { color: var(--coral); font-size: 2.3rem; }
+.ladder-foot { margin-top: 12px; font-size: 0.92rem; color: var(--text-soft); }
+.ladder-foot b { color: var(--coral); }
