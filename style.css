@@ -355,7 +355,7 @@ section { padding: 64px 0; }
   0%, 100% { box-shadow: 0 10px 26px rgba(232, 138, 18, 0.32), 0 0 0 0 rgba(240, 195, 104, 0.45); }
   50% { box-shadow: 0 10px 26px rgba(232, 138, 18, 0.32), 0 0 0 14px rgba(240, 195, 104, 0); }
 }
-.prize-emojis { font-size: clamp(3rem, 14vw, 4.6rem); line-height: 1; margin: 18px 0 8px; }
+.prize-emojis { font-size: clamp(2.4rem, 11vw, 4rem); line-height: 1; margin: 18px 0 8px; }
 .contest-title { font-size: clamp(2.2rem, 9vw, 4rem); }
 
 .big-steps { display: grid; gap: 14px; max-width: 720px; margin: 0 auto; }
