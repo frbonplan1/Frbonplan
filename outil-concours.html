@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#0b0f14">
 <link rel="icon" type="image/png" href="icon-192.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@700&display=swap">
-<link rel="stylesheet" href="style.css?v=3">
+<link rel="stylesheet" href="style.css?v=6">
 <style>
   body { padding-bottom: 40px; }
   textarea {
@@ -116,13 +116,14 @@
   </div>
 </main>
 
-<script src="site.js?v=2"></script>
+<script src="site.js?v=3"></script>
 <script>
 (function () {
   "use strict";
 
   var $ = function (id) { return document.getElementById(id); };
   var KEYS = { form: "fbp_outil_form", orders: "fbp_outil_orders", exclude: "fbp_outil_exclude" };
+  var DATE_RE = /\b\d{1,2}\s*[\/.\-]\s*\d{1,2}(\s*[\/.\-]\s*\d{2,4})?\b|\b\d{4}-\d{2}-\d{2}\b|\b\d{1,2}\s+(janv|févr|fevr|mars|avr|mai|juin|juil|août|aout|sept|oct|nov|déc|dec)/i;
   var CANCEL_RE = /(annul|cancel|refund|rembours|retour|return|closed|ferm)/i;
 
   /* ---------- Mémoire locale ---------- */
@@ -176,9 +177,16 @@
   function extractOrderNos(text) {
     var out = [];
     (String(text || "").match(/[A-Za-z0-9]{8,}/g) || []).forEach(function (tok) {
+      if (/^\d{8}$/.test(tok) && looksLikeDate(tok)) return; // une date (ex. 03122026), pas un numéro
       if ((tok.match(/\d/g) || []).length >= 6) out.push(tok.toUpperCase());
     });
     return out;
+  }
+  function looksLikeDate(t) {
+    var a = +t.slice(0, 2), b = +t.slice(2, 4), y = +t.slice(4);           // JJMMAAAA
+    var y2 = +t.slice(0, 4), m2 = +t.slice(4, 6), d2 = +t.slice(6);         // AAAAMMJJ
+    return (a >= 1 && a <= 31 && b >= 1 && b <= 12 && y >= 2020 && y <= 2035) ||
+           (y2 >= 2020 && y2 <= 2035 && m2 >= 1 && m2 <= 12 && d2 >= 1 && d2 <= 31);
   }
   function ticketsFor(n) { if (n > 3) return 25; if (n >= 2) return 15; return 1; }
 
@@ -216,6 +224,8 @@
     var tgCol = header.findIndex(function (h) { return h.indexOf("telegram") !== -1 && h.indexOf("pseudo") !== -1; });
     if (tgCol === -1) tgCol = header.findIndex(function (h) { return h.indexOf("telegram") !== -1 && !/partag|abonn|\?/.test(h); });
     var orderCol = header.findIndex(function (h) { return /(num[ée]ro|n°|no\b|order).*(commande|order)|order\s*no|commande/.test(h); });
+    // Colonne « Date de chaque commande » séparée (facultative)
+    var dateCol = header.findIndex(function (h, i) { return i !== orderCol && /date/.test(h) && !/horodat|timestamp/.test(h); });
     var dataRows = rows;
     if (tgCol !== -1) { dataRows = rows.slice(1); }
     else {
@@ -223,15 +233,23 @@
       if (rows[0].length > 1) warnings.push("Colonne « Telegram » introuvable : j'ai pris la 1ʳᵉ colonne comme pseudo. Vérifie le résultat.");
     }
 
-    var people = {}, order = [];
+    var people = {}, order = [], noDate = [];
     dataRows.forEach(function (r, idx) {
       var pseudo = normPseudo(r[tgCol]);
       if (!pseudo || pseudo === "@") { warnings.push("Ligne " + (idx + 2) + " sans pseudo Telegram : ignorée."); return; }
       var key = pseudo.toLowerCase();
       if (!people[key]) { people[key] = { pseudo: pseudo, declared: {}, rowsCount: 0 }; order.push(key); }
       people[key].rowsCount++;
-      if (orderCol !== -1) extractOrderNos(r[orderCol]).forEach(function (no) { people[key].declared[no] = true; });
+      if (orderCol !== -1) {
+        String(r[orderCol] || "").split(/\r?\n|;/).forEach(function (line) {
+          var nos = extractOrderNos(line);
+          if (nos.length && !DATE_RE.test(line) && !(dateCol !== -1 && DATE_RE.test(String(r[dateCol] || "")))) noDate.push(pseudo + " : " + nos.join(", "));
+          nos.forEach(function (no) { people[key].declared[no] = true; });
+        });
+      }
     });
+
+    if (noDate.length) warnings.push("Commandes déclarées SANS date (" + noDate.length + ") → " + noDate.slice(0, 30).join(" | ") + (noDate.length > 30 ? " …" : ""));
 
     // Attribution des commandes (une commande = un seul participant)
     var owner = {};

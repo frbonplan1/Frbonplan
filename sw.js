@@ -7,7 +7,7 @@
    - domaines externes              : jamais mis en cache
    Pour publier une nouvelle version : incrémentez CACHE_VERSION. */
 
-const CACHE_VERSION = 'v29';
+const CACHE_VERSION = 'v32';
 const CACHE_NAME = 'frbonplan-' + CACHE_VERSION;
 
 const PRECACHE = [
@@ -75,7 +75,7 @@ self.addEventListener('fetch', (event) => {
   if (url.origin !== self.location.origin) return; // externes : pas de cache
 
   // Pages et réglages du concours : toujours la dernière version en ligne
-  if (req.mode === 'navigate' || url.pathname.endsWith('.html') || url.pathname.endsWith('/concours-config.js')) {
+  if (req.mode === 'navigate' || url.pathname.endsWith('.html') || url.pathname.endsWith('/concours-config.js') || url.pathname.endsWith('/membres.json')) {
     event.respondWith(networkFirst(req));
     return;
   }

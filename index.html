@@ -14,12 +14,12 @@
 <meta property="og:locale" content="fr_FR">
 <meta property="og:title" content="Frbonplan — Bons plans Hacoo &amp; concours 1 500 membres">
 <meta property="og:description" content="Sélections Hacoo vérifiées, codes promo -14 % et un concours pour fêter les 1 500 membres du canal Telegram.">
-<meta property="og:image" content="https://frbonplan1.github.io/Frbonplan/unnamed.png">
+<meta property="og:image" content="https://frbonplan1.github.io/Frbonplan/apercu-concours.png">
 <meta property="og:url" content="https://frbonplan1.github.io/Frbonplan/">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Frbonplan — Bons plans Hacoo &amp; concours 1 500 membres">
 <meta name="twitter:description" content="Sélections Hacoo vérifiées, codes promo -14 % et un concours pour fêter les 1 500 membres du canal Telegram.">
-<meta name="twitter:image" content="https://frbonplan1.github.io/Frbonplan/unnamed.png">
+<meta name="twitter:image" content="https://frbonplan1.github.io/Frbonplan/apercu-concours.png">
 
 <link rel="icon" type="image/png" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
@@ -32,7 +32,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@700&display=swap">
-<link rel="stylesheet" href="style.css?v=3">
+<link rel="stylesheet" href="style.css?v=6">
 
 <script type="application/ld+json">
 {
@@ -91,7 +91,7 @@
   <section id="accueil" class="home-contest">
     <div class="wrap">
       <div class="contest-card">
-        <div class="tag">🎁 Grand concours · gratuit</div>
+        <div class="tag">🎁 Grand concours · gratuit</div> <span class="live-badge" data-live hidden><i></i>En direct</span>
         <div class="prize-emojis" aria-hidden="true" style="margin-top:4px">👟 🧥</div>
         <h1>Gagne une <span class="gradient-text">paire</span> ou une <span class="gradient-text">doudoune</span></h1>
         <p style="font-size:1.05rem">Pour fêter les <b>1 500 membres</b> du canal Telegram. Inscription en 1 minute.</p>
@@ -99,7 +99,7 @@
         <div class="progress" style="text-align:left;margin-top:22px">
           <div class="progress-top"><span><b data-members>—</b> membres</span><span>objectif <span data-target>1 500</span></span></div>
           <div class="progress-track"><div class="progress-fill"></div></div>
-          <div class="progress-bottom"><span data-pct>0 %</span><span>tirage dans <span data-left>—</span> membres</span></div>
+          <div class="progress-bottom"><span data-pct>0 %</span><span data-left-wrap>tirage dans <span data-left>—</span> membres</span></div>
         </div>
       </div>
     </div>
@@ -191,9 +191,9 @@
 </div>
 
 <script src="concours-config.js"></script>
-<script src="site.js?v=2"></script>
+<script src="site.js?v=3"></script>
 <script>
-  fillContestProgress();
+  startLiveMembers();
   applyConfigLinks();
 </script>
 </body>
