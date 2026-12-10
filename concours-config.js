@@ -20,7 +20,7 @@ const drawState = "EN_COURS";
 // 3) Pseudo du gagnant officiel (utilisé seulement en "GAGNANT_DESIGNE")
 const officialWinner = "@...";
 
-// 4) Liste des participants VALIDÉS (tickets : 1, 15 ou 25)
+// 4) Liste des participants VALIDÉS (tickets : 1, 2, 15 ou 25)
 //    Une ligne par personne, entre les crochets. Garde bien la virgule à la fin.
 //    Modèle à copier :   { pseudo: "@pseudo", tickets: 15 },
 const participants = [

@@ -13,7 +13,7 @@
 <meta property="og:type" content="website">
 <meta property="og:locale" content="fr_FR">
 <meta property="og:title" content="🎁 Concours 1 500 membres — une paire ou une doudoune à gagner">
-<meta property="og:description" content="Abonne-toi au canal Telegram Frbonplan et au TikTok frbonplan, partage le canal : 1 ticket. Jusqu'à 25 tickets pour les acheteurs.">
+<meta property="og:description" content="Abonne-toi au canal Telegram Frbonplan et au TikTok frbonplan, partage le canal : 1 ticket. Jusqu'à 25 tickets avec tes commandes.">
 <meta property="og:image" content="https://frbonplan1.github.io/Frbonplan/apercu-concours.png">
 <meta property="og:url" content="https://frbonplan1.github.io/Frbonplan/concours.html">
 <meta name="twitter:card" content="summary_large_image">
@@ -28,7 +28,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@700&display=swap">
-<link rel="stylesheet" href="style.css?v=8">
+<link rel="stylesheet" href="style.css?v=9">
 
 <!-- Google Analytics 4 -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-X63CVF6T6L"></script>
@@ -114,11 +114,11 @@
         <div class="ladder-title">Plus tu commandes via Frbonplan, plus tu as de chances 🚀</div>
         <div class="ladder-row">
           <div class="rung"><b>1</b><span>ticket</span><small>Gratuit</small></div>
-          <div class="rung"><b>1</b><span>ticket</span><small>1 commande</small></div>
-          <div class="rung hot"><b>15</b><span>tickets</span><small>2 ou 3 commandes</small></div>
-          <div class="rung max"><b>25</b><span>tickets</span><small>+ de 3 commandes</small></div>
+          <div class="rung"><b>2</b><span>tickets</span><small>1 commande</small><em>×2</em></div>
+          <div class="rung hot"><b>15</b><span>tickets</span><small>2 ou 3 commandes</small><em>×15</em></div>
+          <div class="rung max"><b>25</b><span>tickets</span><small>+ de 3 commandes</small><em>×25</em></div>
         </div>
-        <div class="ladder-foot">25 tickets = <b>25 fois plus de chances</b> de gagner qu'avec 1 ticket</div>
+        <div class="ladder-foot">Avec 25 tickets, tu as <b>autant de chances que 25 participants gratuits réunis</b> 🤯</div>
       </div>
 
       <div class="card counter-card" style="max-width:640px;margin:22px auto 0;text-align:left">
@@ -223,26 +223,40 @@
   <section id="participer">
     <div class="wrap">
       <div class="card bonus-card">
-        <div class="section-head center" style="margin-bottom:20px">
-          <div class="eyebrow" style="justify-content:center">Bonus acheteurs</div>
-          <h2>Tu as commandé sur Hacoo via Frbonplan ? Jusqu'à <span class="gradient-text">25 tickets</span></h2>
-          <p class="only-line">✅ Seules les commandes Hacoo passées <b>via Frbonplan</b> comptent.<br>Anciennes et nouvelles.</p>
+        <div class="section-head center" style="margin-bottom:18px">
+          <div class="eyebrow" style="justify-content:center">🔥 Le vrai secret pour gagner</div>
+          <h2>Multiplie tes chances jusqu'à <span class="gradient-text">×25</span></h2>
+          <p>Chaque commande Hacoo passée <b>via Frbonplan</b> te rapproche de la paire ou de la doudoune.</p>
         </div>
-        <div class="ticket-table" style="max-width:560px;margin:0 auto">
-          <div class="ticket-row"><span>1 commande</span><span class="t-count">1 ticket</span></div>
-          <div class="ticket-row hot"><span>2 ou 3 commandes</span><span class="t-count">15 tickets</span></div>
-          <div class="ticket-row hot"><span>Plus de 3 commandes</span><span class="t-count">25 tickets</span></div>
+
+        <div class="chance-meter">
+          <div class="cm-row"><span class="cm-label">Gratuit</span><div class="cm-bar"><i style="width:4%"></i></div><b>1 ticket</b></div>
+          <div class="cm-row"><span class="cm-label">1 commande</span><div class="cm-bar"><i style="width:8%"></i></div><b>2 tickets</b></div>
+          <div class="cm-row hot"><span class="cm-label">2 ou 3 commandes</span><div class="cm-bar"><i style="width:60%"></i></div><b>15 tickets</b></div>
+          <div class="cm-row max"><span class="cm-label">Plus de 3 commandes</span><div class="cm-bar"><i style="width:100%"></i></div><b>25 tickets</b></div>
         </div>
-        <p style="text-align:center;margin:18px auto 0;max-width:560px">👉 Dans le formulaire, mets le <b>numéro</b> et la <b>date</b> de chaque commande.<br>Tu les trouves dans l'appli Hacoo › <b>Mes commandes</b>.</p>
-        <div class="example-box">
-          <div class="example-title">Exemple</div>
-          <code>Numéros de commande : 2412051234567890</code>
-          <code>Date de chaque commande : 03/12/2026</code>
-          <p>⚠️ Sans la date, la commande n'est pas vérifiable.</p>
+        <p class="cm-note">Passer de 1 à 4 commandes, c'est passer de <b>2 à 25 tickets</b> : plus de 12 fois plus de chances 🚀</p>
+
+        <p class="only-line" style="display:block;max-width:560px;margin:16px auto 0;text-align:center">✅ Seules les commandes Hacoo passées <b>via Frbonplan</b> comptent. Anciennes et nouvelles.</p>
+
+        <div class="btn-row" style="justify-content:center;margin-top:18px">
+          <a class="btn btn-primary" href="https://www.hacoo.pl/@frbonplan" target="_blank" rel="noopener">🛍️ Voir les bons plans Hacoo</a>
+          <a class="btn btn-tg" data-link="channel" href="https://t.me/promohacoo" target="_blank" rel="noopener">✈️ Les offres du canal</a>
         </div>
-        <div style="text-align:center;margin-top:16px">
-          <a class="btn btn-primary" data-form-only data-link="form" href="#" target="_blank" rel="noopener">📝 Ajouter mes commandes</a>
-          <a class="btn btn-tg" data-dm-only data-link="dm" href="https://t.me/promohacoo" target="_blank" rel="noopener">📩 Envoyer mes commandes en DM</a>
+
+        <div class="already">
+          <h3>Tu as déjà commandé ?</h3>
+          <p>Dans le formulaire, mets le <b>numéro</b> et la <b>date</b> de chaque commande. Tu les trouves dans l'appli Hacoo › <b>Mes commandes</b>.</p>
+          <div class="example-box">
+            <div class="example-title">Exemple</div>
+            <code>Numéros de commande : 2412051234567890</code>
+            <code>Date de chaque commande : 03/12/2026</code>
+            <p>⚠️ Sans la date, la commande n'est pas vérifiable.</p>
+          </div>
+          <div style="text-align:center;margin-top:16px">
+            <a class="btn btn-primary" data-form-only data-link="form" href="#" target="_blank" rel="noopener">📝 Ajouter mes commandes</a>
+            <a class="btn btn-tg" data-dm-only data-link="dm" href="https://t.me/promohacoo" target="_blank" rel="noopener">📩 Envoyer mes commandes en DM</a>
+          </div>
         </div>
       </div>
     </div>
@@ -360,7 +374,7 @@
   /* ---------- Sécurité : valeurs par défaut si la config est incomplète ---------- */
   var STATE = (typeof drawState === "string" ? drawState : "EN_COURS").trim().toUpperCase();
   var WINNER = typeof officialWinner === "string" ? officialWinner.trim() : "";
-  var VALID_TICKETS = [1, 15, 25];
+  var VALID_TICKETS = [1, 2, 15, 25];
   var isOrganizer = new URLSearchParams(location.search).get("tirage") === "1";
 
   /* ---------- Nettoyage de la liste des participants ---------- */
@@ -380,7 +394,7 @@
         warnings.push("Tickets invalides pour " + p.pseudo + " (ligne ignorée)."); return false;
       }
       if (VALID_TICKETS.indexOf(p.tickets) === -1) {
-        warnings.push(p.pseudo + " a " + p.tickets + " tickets (attendu : 1, 15 ou 25).");
+        warnings.push(p.pseudo + " a " + p.tickets + " tickets (attendu : 1, 2, 15 ou 25).");
       }
       return true;
     });
@@ -427,7 +441,7 @@
       next.href = current ? "#etapes" : "#participer";
     }
     var line = document.getElementById("doneLine");
-    if (n === 3) line.innerHTML = "🎉 C'est fait ! Tu as <b>1 ticket</b> pour le tirage. Ajoute tes commandes ci-dessous pour en gagner jusqu'à 25.";
+    if (n === 3) line.innerHTML = "🎉 C'est fait ! Tu as <b>1 ticket</b> pour le tirage. Avec tes commandes, passe jusqu'à 25 tickets 👇";
     else if (n === 0) line.textContent = "👆 Commence par l'étape 1";
     else line.textContent = "Encore " + (3 - n) + " étape" + (3 - n > 1 ? "s" : "") + " et ton ticket est validé 💪";
   }

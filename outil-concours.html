@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#0b0f14">
 <link rel="icon" type="image/png" href="icon-192.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@700&display=swap">
-<link rel="stylesheet" href="style.css?v=8">
+<link rel="stylesheet" href="style.css?v=9">
 <style>
   body { padding-bottom: 40px; }
   textarea {
@@ -46,7 +46,7 @@
 
 <main class="wrap" style="padding-top:28px">
   <h1 style="font-size:clamp(1.6rem,5vw,2.4rem)">Calcul automatique des tickets</h1>
-  <p class="lede">Colle les réponses du formulaire et tes Order Records Hacoo : l'outil vérifie chaque commande, calcule les tickets (1, 15 ou 25), retire les doublons et les annulations, puis te donne la liste prête à coller dans <b>concours-config.js</b>.</p>
+  <p class="lede">Colle les réponses du formulaire et tes Order Records Hacoo : l'outil vérifie chaque commande, calcule les tickets (1, 2, 15 ou 25), retire les doublons et les annulations, puis te donne la liste prête à coller dans <b>concours-config.js</b>.</p>
   <p class="notice">Tout se passe dans ton navigateur : rien n'est envoyé sur Internet. Ce que tu colles est gardé sur cet appareil pour la prochaine fois.</p>
 
   <!-- 1. Réponses du formulaire -->
@@ -188,7 +188,7 @@
     return (a >= 1 && a <= 31 && b >= 1 && b <= 12 && y >= 2020 && y <= 2035) ||
            (y2 >= 2020 && y2 <= 2035 && m2 >= 1 && m2 <= 12 && d2 >= 1 && d2 <= 31);
   }
-  function ticketsFor(n) { if (n > 3) return 25; if (n >= 2) return 15; return 1; }
+  function ticketsFor(n) { if (n > 3) return 25; if (n >= 2) return 15; if (n === 1) return 2; return 1; }
 
   /* ---------- Calcul ---------- */
   function run() {

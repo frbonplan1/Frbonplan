@@ -449,3 +449,21 @@ section { padding: 64px 0; }
 .rung.max b { color: var(--coral); font-size: 2.3rem; }
 .ladder-foot { margin-top: 12px; font-size: 0.92rem; color: var(--text-soft); }
 .ladder-foot b { color: var(--coral); }
+
+/* ---------- Envie de commander ---------- */
+.rung em { font-style: normal; font-weight: 800; font-size: 0.8rem; color: var(--green); margin-top: 2px; }
+.rung.max em { color: var(--coral); }
+.chance-meter { max-width: 600px; margin: 0 auto; display: grid; gap: 10px; }
+.cm-row { display: grid; grid-template-columns: 1fr; gap: 4px; }
+.cm-row .cm-label { font-size: 0.88rem; color: var(--text-soft); font-weight: 600; }
+.cm-row b { font-family: var(--font-title); justify-self: end; margin-top: -24px; color: var(--text); }
+.cm-bar { height: 16px; border-radius: 999px; background: #0d1218; border: 1px solid var(--border); overflow: hidden; margin-right: 92px; }
+.cm-bar i { display: block; height: 100%; border-radius: 999px; background: var(--text-dim); }
+.cm-row.hot .cm-bar i { background: linear-gradient(90deg, var(--gold), var(--gold-soft)); }
+.cm-row.hot b { color: var(--gold-soft); }
+.cm-row.max .cm-bar i { background: linear-gradient(90deg, var(--gold), var(--coral)); box-shadow: 0 0 14px rgba(255, 105, 82, 0.6); }
+.cm-row.max b { color: var(--coral); font-size: 1.15rem; }
+.cm-note { text-align: center; margin: 16px auto 0; max-width: 560px; color: var(--text); font-weight: 600; }
+.cm-note b { color: var(--coral); }
+.already { max-width: 600px; margin: 26px auto 0; padding-top: 22px; border-top: 1px solid var(--border); text-align: center; }
+.already h3 { font-size: 1.2rem; }
