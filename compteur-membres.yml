@@ -1,0 +1,80 @@
+# Met à jour automatiquement le nombre de membres du canal Telegram Frbonplan.
+# Toutes les 30 minutes, GitHub lit la page publique https://t.me/promohacoo,
+# récupère le nombre d'abonnés et l'écrit dans membres.json (lu par le site).
+# Aucun bot ni mot de passe nécessaire.
+name: Compteur membres Telegram
+
+on:
+  schedule:
+    - cron: "*/30 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: compteur-membres
+  cancel-in-progress: false
+
+jobs:
+  compteur:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Lire le nombre d'abonnés du canal
+        run: |
+          python3 - <<'PY'
+          import json, re, urllib.request, datetime, os, sys
+
+          CANAL = "promohacoo"
+          req = urllib.request.Request(
+              "https://t.me/" + CANAL,
+              headers={"User-Agent": "Mozilla/5.0", "Accept-Language": "en"},
+          )
+          try:
+              html = urllib.request.urlopen(req, timeout=30).read().decode("utf-8", "replace")
+          except Exception as e:
+              print("Page Telegram injoignable, rien ne change :", e)
+              sys.exit(0)
+
+          m = re.search(r'tgme_page_extra">\s*([0-9][0-9\s  ,.]*)\s*(subscribers|members)', html)
+          if not m:
+              print("Nombre d'abonnés introuvable, rien ne change.")
+              sys.exit(0)
+          n = int(re.sub(r"\D", "", m.group(1)))
+
+          old = None
+          if os.path.exists("membres.json"):
+              try:
+                  old = json.load(open("membres.json", encoding="utf-8")).get("members")
+              except Exception:
+                  old = None
+
+          # Sécurité : on ignore une valeur absurde (erreur de lecture)
+          if n <= 0 or (old and n < old * 0.5):
+              print("Valeur suspecte ignorée :", n, "(ancienne :", old, ")")
+              sys.exit(0)
+          if n == old:
+              print("Pas de changement :", n)
+              sys.exit(0)
+
+          data = {
+              "members": n,
+              "updated": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+          }
+          json.dump(data, open("membres.json", "w", encoding="utf-8"), ensure_ascii=False)
+          print("Nouveau nombre de membres :", old, "->", n)
+          PY
+
+      - name: Enregistrer si le nombre a changé
+        run: |
+          if git diff --quiet -- membres.json && git ls-files --error-unmatch membres.json >/dev/null 2>&1; then
+            echo "Rien à enregistrer."
+            exit 0
+          fi
+          git config user.name "compteur-membres"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add membres.json
+          git commit -m "Compteur : $(python3 -c 'import json;print(json.load(open("membres.json"))["members"])') membres"
+          git push
