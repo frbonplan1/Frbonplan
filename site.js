@@ -31,11 +31,17 @@
   toastEl.setAttribute("role", "status");
   document.body.appendChild(toastEl);
   var toastTimer;
-  window.showToast = function (msg) {
+  window.showToast = function (msg, linkUrl, linkLabel) {
     toastEl.textContent = msg;
+    if (linkUrl) {
+      var a = document.createElement("a");
+      a.href = linkUrl; a.target = "_blank"; a.rel = "noopener";
+      a.className = "toast-link"; a.textContent = linkLabel || "Ouvrir";
+      toastEl.appendChild(a);
+    }
     toastEl.classList.add("show");
     clearTimeout(toastTimer);
-    toastTimer = setTimeout(function () { toastEl.classList.remove("show"); }, 2200);
+    toastTimer = setTimeout(function () { toastEl.classList.remove("show"); }, linkUrl ? 6000 : 2200);
   };
 
   /* ---------- Copie des codes promo ---------- */
@@ -62,7 +68,8 @@
         var old = btn.textContent;
         btn.textContent = "Copié ✓";
         btn.classList.add("done");
-        showToast("Code " + code + " copié");
+        showToast("Code " + code + " copié ✓ Colle-le au paiement sur Hacoo", "https://www.hacoo.pl/@frbonplan", "Ouvrir Hacoo →");
+        track("copie_code", { code: code });
         setTimeout(function () { btn.textContent = old; btn.classList.remove("done"); }, 1800);
       }).catch(function () { showToast("Copie impossible, notez : " + code); });
     });
@@ -111,23 +118,48 @@
     });
   };
 
+  function applyMembers(n, when) {
+    if (typeof n !== "number" || n <= 0) return;
+    var base = typeof currentMembers !== "undefined" ? currentMembers : 0;
+    if (n < base || (window.liveMembers && n < window.liveMembers)) return; // jamais en dessous
+    window.liveMembers = n;
+    window.fillContestProgress(n);
+    document.querySelectorAll("[data-live]").forEach(function (el) {
+      el.hidden = false;
+      if (when && !isNaN(when)) {
+        el.title = "Mis à jour le " + when.toLocaleDateString("fr-FR") + " à " + when.toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" });
+      }
+    });
+  }
+  function parseTelegram(html) {
+    var m = /tgme_page_extra">\s*([0-9][0-9\s\u00a0\u202f,.]*)\s*(subscribers|members|abonnés|membres)/i.exec(html || "");
+    return m ? parseInt(m[1].replace(/\D/g, ""), 10) : 0;
+  }
+  function timeoutFetch(url, ms) {
+    var ctrl = window.AbortController ? new AbortController() : null;
+    if (ctrl) setTimeout(function () { ctrl.abort(); }, ms);
+    return fetch(url, { cache: "no-store", signal: ctrl ? ctrl.signal : undefined });
+  }
   window.loadLiveMembers = function () {
     if (!window.fetch) return;
-    fetch("membres.json?t=" + Date.now(), { cache: "no-store" })
+    // 1) fichier membres.json (robot GitHub, s'il est installé)
+    timeoutFetch("membres.json?t=" + Date.now(), 6000)
       .then(function (r) { return r.ok ? r.json() : null; })
-      .then(function (d) {
-        if (!d || typeof d.members !== "number" || d.members <= 0) return;
-        window.liveMembers = d.members;
-        window.fillContestProgress(d.members);
-        var when = d.updated ? new Date(d.updated) : null;
-        document.querySelectorAll("[data-live]").forEach(function (el) {
-          el.hidden = false;
-          if (when && !isNaN(when)) {
-            el.title = "Mis à jour le " + when.toLocaleDateString("fr-FR") + " à " + when.toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" });
-          }
-        });
-      })
+      .then(function (d) { if (d) applyMembers(d.members, d.updated ? new Date(d.updated) : null); })
       .catch(function () {});
+    // 2) page publique du canal Telegram, lue en direct
+    var page = "https://t.me/" + (typeof telegramChannel !== "undefined" ? telegramChannel.split("/").pop() : "promohacoo");
+    var relays = [
+      "https://api.allorigins.win/raw?url=" + encodeURIComponent(page) + "&t=" + Date.now(),
+      "https://api.codetabs.com/v1/proxy/?quest=" + encodeURIComponent(page)
+    ];
+    (function next(i) {
+      if (i >= relays.length) return;
+      timeoutFetch(relays[i], 8000)
+        .then(function (r) { return r.ok ? r.text() : ""; })
+        .then(function (html) { var n = parseTelegram(html); if (n) applyMembers(n, new Date()); else next(i + 1); })
+        .catch(function () { next(i + 1); });
+    })(0);
   };
 
   window.startLiveMembers = function () {
@@ -148,6 +180,19 @@
       document.querySelectorAll("[data-link='tiktok']").forEach(function (a) { a.href = tiktokProfile; });
     }
   };
+
+  /* ---------- Mesure des clics (Google Analytics) ---------- */
+  function track(name, params) { try { if (window.gtag) gtag("event", name, params || {}); } catch (e) {} }
+  window.track = track;
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest ? e.target.closest("a[href]") : null;
+    if (!a) return;
+    var h = a.href;
+    if (h.indexOf("payhip.com") > -1) track("clic_formation_payhip", { link_url: h });
+    else if (h.indexOf("hacoo") > -1) track("clic_hacoo", { link_url: h });
+    else if (h.indexOf("t.me/") > -1) track("clic_telegram", { link_url: h });
+    else if (h.indexOf("forms.gle") > -1 || h.indexOf("docs.google.com/forms") > -1) track("clic_inscription_concours", { link_url: h });
+  });
 
   /* ---------- Année du pied de page ---------- */
   document.querySelectorAll("[data-year]").forEach(function (el) { el.textContent = new Date().getFullYear(); });
