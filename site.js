@@ -194,6 +194,37 @@
     else if (h.indexOf("forms.gle") > -1 || h.indexOf("docs.google.com/forms") > -1) track("clic_inscription_concours", { link_url: h });
   });
 
+  /* ---------- Offre formation (prix, date de fin, compte à rebours) ---------- */
+  window.applyFormationOffer = function () {
+    if (typeof formationPrixNormal === "undefined") return;
+    var fin = new Date(formationFinOffre);
+    var mois = ["janvier","février","mars","avril","mai","juin","juillet","août","septembre","octobre","novembre","décembre"];
+    var finTexte = fin.toLocaleDateString ? (fin.getDate() + " " + mois[fin.getMonth()]) : "";
+    function eur(n) { return (Math.round(n * 100) % 100 ? n.toFixed(2).replace(".", ",") : String(Math.round(n))) + " €"; }
+    function tick() {
+      var reste = fin - new Date();
+      var actif = reste > 0 && formationPrixLancement < formationPrixNormal;
+      var prix = actif ? formationPrixLancement : formationPrixNormal;
+      var lien = actif ? formationLien + "?coupon=" + encodeURIComponent(formationCode) : formationLien;
+      document.querySelectorAll("[data-f='prix']").forEach(function (el) { el.textContent = eur(prix); });
+      document.querySelectorAll("[data-f='barre']").forEach(function (el) { el.textContent = eur(formationPrixNormal); el.hidden = !actif; });
+      document.querySelectorAll("[data-f='code']").forEach(function (el) { el.textContent = formationCode; });
+      document.querySelectorAll("[data-f='fin']").forEach(function (el) { el.textContent = finTexte; });
+      document.querySelectorAll("[data-f='promo']").forEach(function (el) { el.hidden = !actif; });
+      document.querySelectorAll("[data-f='normal']").forEach(function (el) { el.hidden = actif; });
+      document.querySelectorAll("a[data-link='payhip']").forEach(function (a) { a.href = lien; });
+      document.querySelectorAll("[data-f='compte']").forEach(function (el) {
+        if (!actif) { el.hidden = true; return; }
+        var j = Math.floor(reste / 86400000), h = Math.floor(reste / 3600000) % 24, m = Math.floor(reste / 60000) % 60;
+        el.textContent = "⏳ Fin de l'offre dans " + (j > 0 ? j + " j " : "") + h + " h " + (m < 10 ? "0" : "") + m + " min";
+        el.hidden = false;
+      });
+      return actif;
+    }
+    if (tick()) setInterval(tick, 30000);
+  };
+  window.applyFormationOffer();
+
   /* ---------- Année du pied de page ---------- */
   document.querySelectorAll("[data-year]").forEach(function (el) { el.textContent = new Date().getFullYear(); });
 

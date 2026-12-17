@@ -38,3 +38,17 @@ const formulaireInscription = "https://forms.gle/C7dHkeRghzk8jYL89";
 // Liens fixes (normalement rien à changer)
 const telegramChannel = "https://t.me/promohacoo";
 const tiktokProfile = "https://www.tiktok.com/@frbonplan";
+
+/* =====================================================================
+   FORMATION — RÉGLAGES DE L'OFFRE (utilisés par toutes les pages)
+   ---------------------------------------------------------------------
+   Les prix ici doivent TOUJOURS être les mêmes que sur Payhip.
+   Avant la date de fin : le site affiche le prix de lancement, un compte
+   à rebours, et le bouton applique le code automatiquement.
+   Après la date de fin : le site affiche le prix normal, sans code.
+   ===================================================================== */
+const formationPrixNormal = 47.99;   // prix du produit sur Payhip (€)
+const formationPrixLancement = 47.99; // prix promo avec code (€) : mets le même que le prix normal = pas de promo
+const formationCode = "LANCEMENT";   // code promo Payhip
+const formationFinOffre = "2026-12-24T23:59:00+01:00"; // fin de l'offre promo (ignorée s'il n'y a pas de promo)
+const formationLien = "https://payhip.com/b/TSkIH";

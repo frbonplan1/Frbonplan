@@ -548,3 +548,31 @@ section { padding: 64px 0; }
 .after-buy li::before { content: counter(ab); position: absolute; left: 16px; top: 13px; width: 28px; height: 28px; border-radius: 9px; display: grid; place-items: center; font-weight: 700; color: #1a0f00; background: var(--gold); }
 .mid-cta { text-align: center; margin-top: 22px; }
 .stats-row b span { font-size: inherit; color: inherit; }
+.no-list li::before { content: "✕"; background: rgba(255,105,82,.14); color: var(--coral); }
+.calc-box { text-align: center; margin: 18px 0; padding: 24px 18px; border-radius: 20px; border: 1px solid rgba(217,164,65,.5); background: radial-gradient(400px 200px at 50% 0%, rgba(217,164,65,.18), transparent 70%), var(--card); }
+.calc-line { font-size: 1.05rem; }
+.calc-big { font-family: var(--font-title); font-size: 3.4rem; font-weight: 700; color: var(--gold-soft); line-height: 1.1; margin: 8px 0; }
+.calc-sub { color: var(--text-soft); }
+.grade-box { padding: 18px 20px; border-radius: 16px; background: rgba(42,171,238,.07); border: 1px solid rgba(42,171,238,.3); }
+.grade-box h3 { margin: 0 0 8px; }
+.grade-box p { margin: 0; }
+.trust-grid h3 { margin: 0 0 6px; font-size: 1.02rem; }
+.trust-grid p { margin: 0; font-size: .93rem; }
+.soft-cta { margin-top: 24px; padding: 16px; border-radius: 14px; background: var(--card); border: 1px solid var(--border); }
+.calc-big small { font-size: 1rem; color: var(--text-soft); font-weight: 600; }
+.calc-legal { margin: 14px 0 0; font-size: .78rem; color: var(--text-dim); }
+.grid9 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 18px 0 10px; }
+.cell { background: #f3ead9; border-radius: 14px; padding: 14px 12px 12px; }
+.cell .n { font-family: var(--font-title); font-weight: 700; font-size: 1.35rem; color: #b8862f; line-height: 1; margin-bottom: 8px; }
+.cell .t { font-weight: 700; color: #14110d; font-size: .88rem; line-height: 1.3; margin-bottom: 6px; }
+.cell .d { font-size: .78rem; color: #5b5244; line-height: 1.45; }
+.cell.star { background: #14110d; border: 1px solid rgba(240,195,104,.45); }
+.cell.star .n { color: var(--gold-soft); } .cell.star .t { color: #fff; } .cell.star .d { color: #c9c2b5; }
+@media (max-width: 560px) { .grid9 { grid-template-columns: 1fr 1fr; } .grid9 .cell.star { grid-column: 1 / -1; } }
+.center-note { text-align: center; font-size: .88rem; color: var(--text-soft); }
+.card-gold { border-color: rgba(217,164,65,.55); background: radial-gradient(400px 200px at 100% 0%, rgba(217,164,65,.14), transparent 70%), var(--card); }
+.after-buy.small li { padding: 10px 12px 10px 50px; }
+
+/* Offre formation : compte à rebours */
+[hidden] { display: none !important; }
+.fc-countdown { font-weight: 700; color: var(--gold-soft); font-size: .95rem; margin: -6px 0 6px; }
