@@ -7,7 +7,7 @@
    - domaines externes              : jamais mis en cache
    Pour publier une nouvelle version : incrémentez CACHE_VERSION. */
 
-const CACHE_VERSION = 'v41';
+const CACHE_VERSION = 'v42';
 const CACHE_NAME = 'frbonplan-' + CACHE_VERSION;
 
 const PRECACHE = [
