@@ -47,8 +47,8 @@ const tiktokProfile = "https://www.tiktok.com/@frbonplan";
    à rebours, et le bouton applique le code automatiquement.
    Après la date de fin : le site affiche le prix normal, sans code.
    ===================================================================== */
-const formationPrixNormal = 47.99;   // prix du produit sur Payhip (€)
-const formationPrixLancement = 47.99; // prix promo avec code (€) : mets le même que le prix normal = pas de promo
-const formationCode = "LANCEMENT";   // code promo Payhip
+const formationPrixNormal = 49.99;   // prix du produit sur Payhip (€)
+const formationPrixLancement = 49.99; // prix promo avec code (€) : mets le même que le prix normal = pas de promo
+const formationCode = "PREMIUM2027";  // code promo Payhip
 const formationFinOffre = "2026-12-24T23:59:00+01:00"; // fin de l'offre promo (ignorée s'il n'y a pas de promo)
 const formationLien = "https://payhip.com/b/TSkIH";
