@@ -57,21 +57,9 @@
       ]
     },
     {
-      "name": "Guide Hacoo",
-      "short_name": "Guide",
-      "url": "./guide-hacoo.html",
-      "icons": [
-        {
-          "src": "icon-192.png",
-          "sizes": "192x192",
-          "type": "image/png"
-        }
-      ]
-    },
-    {
-      "name": "Formation affiliation Hacoo",
-      "short_name": "Formation",
-      "url": "./formation.html",
+      "name": "Sélections Hacoo",
+      "short_name": "Sélections",
+      "url": "./index.html#selections",
       "icons": [
         {
           "src": "icon-192.png",

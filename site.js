@@ -31,17 +31,11 @@
   toastEl.setAttribute("role", "status");
   document.body.appendChild(toastEl);
   var toastTimer;
-  window.showToast = function (msg, linkUrl, linkLabel) {
+  window.showToast = function (msg) {
     toastEl.textContent = msg;
-    if (linkUrl) {
-      var a = document.createElement("a");
-      a.href = linkUrl; a.target = "_blank"; a.rel = "noopener";
-      a.className = "toast-link"; a.textContent = linkLabel || "Ouvrir";
-      toastEl.appendChild(a);
-    }
     toastEl.classList.add("show");
     clearTimeout(toastTimer);
-    toastTimer = setTimeout(function () { toastEl.classList.remove("show"); }, linkUrl ? 6000 : 2200);
+    toastTimer = setTimeout(function () { toastEl.classList.remove("show"); }, 2200);
   };
 
   /* ---------- Copie des codes promo ---------- */
@@ -68,8 +62,7 @@
         var old = btn.textContent;
         btn.textContent = "Copié ✓";
         btn.classList.add("done");
-        showToast("Code " + code + " copié ✓ Colle-le au paiement sur Hacoo", "https://www.hacoo.pl/@frbonplan", "Ouvrir Hacoo →");
-        track("copie_code", { code: code });
+        showToast("Code " + code + " copié");
         setTimeout(function () { btn.textContent = old; btn.classList.remove("done"); }, 1800);
       }).catch(function () { showToast("Copie impossible, notez : " + code); });
     });
@@ -88,24 +81,16 @@
     revealEls.forEach(function (el) { el.classList.add("in"); });
   }
 
-  /* ---------- Compteur concours ----------
-     1) affiche tout de suite la valeur de secours (currentMembers dans concours-config.js)
-     2) puis lit membres.json, mis à jour automatiquement par GitHub toutes les 30 min */
-  var fmtNum = function (n) { return Number(n).toLocaleString("fr-FR"); };
-  window.liveMembers = null;
-
-  window.fillContestProgress = function (m) {
-    if (typeof targetMembers === "undefined") return;
-    var members = typeof m === "number" ? m : (typeof currentMembers !== "undefined" ? currentMembers : 0);
-    var pct = Math.max(0, Math.min(100, Math.round((members / targetMembers) * 100)));
-    var left = Math.max(0, targetMembers - members);
-    document.querySelectorAll("[data-members]").forEach(function (el) { el.textContent = fmtNum(members); });
-    document.querySelectorAll("[data-target]").forEach(function (el) { el.textContent = fmtNum(targetMembers); });
-    document.querySelectorAll("[data-left]").forEach(function (el) { el.textContent = fmtNum(left); });
+  /* ---------- Compteur concours (lit concours-config.js) ---------- */
+  window.fillContestProgress = function () {
+    if (typeof currentMembers === "undefined" || typeof targetMembers === "undefined") return;
+    var pct = Math.max(0, Math.min(100, Math.round((currentMembers / targetMembers) * 100)));
+    var left = Math.max(0, targetMembers - currentMembers);
+    var fmt = function (n) { return Number(n).toLocaleString("fr-FR"); };
+    document.querySelectorAll("[data-members]").forEach(function (el) { el.textContent = fmt(currentMembers); });
+    document.querySelectorAll("[data-target]").forEach(function (el) { el.textContent = fmt(targetMembers); });
+    document.querySelectorAll("[data-left]").forEach(function (el) { el.textContent = fmt(left); });
     document.querySelectorAll("[data-pct]").forEach(function (el) { el.textContent = pct + " %"; });
-    document.querySelectorAll("[data-left-wrap]").forEach(function (el) {
-      if (left === 0) el.textContent = "Objectif atteint 🎉 tirage imminent";
-    });
     var fills = document.querySelectorAll(".progress-fill");
     requestAnimationFrame(function () {
       setTimeout(function () { fills.forEach(function (f) { f.style.width = pct + "%"; }); }, 150);
@@ -114,58 +99,8 @@
       t.setAttribute("role", "progressbar");
       t.setAttribute("aria-valuemin", "0");
       t.setAttribute("aria-valuemax", String(targetMembers));
-      t.setAttribute("aria-valuenow", String(members));
+      t.setAttribute("aria-valuenow", String(currentMembers));
     });
-  };
-
-  function applyMembers(n, when) {
-    if (typeof n !== "number" || n <= 0) return;
-    var base = typeof currentMembers !== "undefined" ? currentMembers : 0;
-    if (n < base || (window.liveMembers && n < window.liveMembers)) return; // jamais en dessous
-    window.liveMembers = n;
-    window.fillContestProgress(n);
-    document.querySelectorAll("[data-live]").forEach(function (el) {
-      el.hidden = false;
-      if (when && !isNaN(when)) {
-        el.title = "Mis à jour le " + when.toLocaleDateString("fr-FR") + " à " + when.toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" });
-      }
-    });
-  }
-  function parseTelegram(html) {
-    var m = /tgme_page_extra">\s*([0-9][0-9\s\u00a0\u202f,.]*)\s*(subscribers|members|abonnés|membres)/i.exec(html || "");
-    return m ? parseInt(m[1].replace(/\D/g, ""), 10) : 0;
-  }
-  function timeoutFetch(url, ms) {
-    var ctrl = window.AbortController ? new AbortController() : null;
-    if (ctrl) setTimeout(function () { ctrl.abort(); }, ms);
-    return fetch(url, { cache: "no-store", signal: ctrl ? ctrl.signal : undefined });
-  }
-  window.loadLiveMembers = function () {
-    if (!window.fetch) return;
-    // 1) fichier membres.json (robot GitHub, s'il est installé)
-    timeoutFetch("membres.json?t=" + Date.now(), 6000)
-      .then(function (r) { return r.ok ? r.json() : null; })
-      .then(function (d) { if (d) applyMembers(d.members, d.updated ? new Date(d.updated) : null); })
-      .catch(function () {});
-    // 2) page publique du canal Telegram, lue en direct
-    var page = "https://t.me/" + (typeof telegramChannel !== "undefined" ? telegramChannel.split("/").pop() : "promohacoo");
-    var relays = [
-      "https://api.allorigins.win/raw?url=" + encodeURIComponent(page) + "&t=" + Date.now(),
-      "https://api.codetabs.com/v1/proxy/?quest=" + encodeURIComponent(page)
-    ];
-    (function next(i) {
-      if (i >= relays.length) return;
-      timeoutFetch(relays[i], 8000)
-        .then(function (r) { return r.ok ? r.text() : ""; })
-        .then(function (html) { var n = parseTelegram(html); if (n) applyMembers(n, new Date()); else next(i + 1); })
-        .catch(function () { next(i + 1); });
-    })(0);
-  };
-
-  window.startLiveMembers = function () {
-    window.fillContestProgress();
-    window.loadLiveMembers();
-    setInterval(window.loadLiveMembers, 5 * 60 * 1000);
   };
 
   /* ---------- Liens Telegram / TikTok depuis la config ---------- */
@@ -180,50 +115,6 @@
       document.querySelectorAll("[data-link='tiktok']").forEach(function (a) { a.href = tiktokProfile; });
     }
   };
-
-  /* ---------- Mesure des clics (Google Analytics) ---------- */
-  function track(name, params) { try { if (window.gtag) gtag("event", name, params || {}); } catch (e) {} }
-  window.track = track;
-  document.addEventListener("click", function (e) {
-    var a = e.target.closest ? e.target.closest("a[href]") : null;
-    if (!a) return;
-    var h = a.href;
-    if (h.indexOf("payhip.com") > -1) track("clic_formation_payhip", { link_url: h });
-    else if (h.indexOf("hacoo") > -1) track("clic_hacoo", { link_url: h });
-    else if (h.indexOf("t.me/") > -1) track("clic_telegram", { link_url: h });
-    else if (h.indexOf("forms.gle") > -1 || h.indexOf("docs.google.com/forms") > -1) track("clic_inscription_concours", { link_url: h });
-  });
-
-  /* ---------- Offre formation (prix, date de fin, compte à rebours) ---------- */
-  window.applyFormationOffer = function () {
-    if (typeof formationPrixNormal === "undefined") return;
-    var fin = new Date(formationFinOffre);
-    var mois = ["janvier","février","mars","avril","mai","juin","juillet","août","septembre","octobre","novembre","décembre"];
-    var finTexte = fin.toLocaleDateString ? (fin.getDate() + " " + mois[fin.getMonth()]) : "";
-    function eur(n) { return (Math.round(n * 100) % 100 ? n.toFixed(2).replace(".", ",") : String(Math.round(n))) + " €"; }
-    function tick() {
-      var reste = fin - new Date();
-      var actif = reste > 0 && formationPrixLancement < formationPrixNormal;
-      var prix = actif ? formationPrixLancement : formationPrixNormal;
-      var lien = actif ? formationLien + "?coupon=" + encodeURIComponent(formationCode) : formationLien;
-      document.querySelectorAll("[data-f='prix']").forEach(function (el) { el.textContent = eur(prix); });
-      document.querySelectorAll("[data-f='barre']").forEach(function (el) { el.textContent = eur(formationPrixNormal); el.hidden = !actif; });
-      document.querySelectorAll("[data-f='code']").forEach(function (el) { el.textContent = formationCode; });
-      document.querySelectorAll("[data-f='fin']").forEach(function (el) { el.textContent = finTexte; });
-      document.querySelectorAll("[data-f='promo']").forEach(function (el) { el.hidden = !actif; });
-      document.querySelectorAll("[data-f='normal']").forEach(function (el) { el.hidden = actif; });
-      document.querySelectorAll("a[data-link='payhip']").forEach(function (a) { a.href = lien; });
-      document.querySelectorAll("[data-f='compte']").forEach(function (el) {
-        if (!actif) { el.hidden = true; return; }
-        var j = Math.floor(reste / 86400000), h = Math.floor(reste / 3600000) % 24, m = Math.floor(reste / 60000) % 60;
-        el.textContent = "⏳ Fin de l'offre dans " + (j > 0 ? j + " j " : "") + h + " h " + (m < 10 ? "0" : "") + m + " min";
-        el.hidden = false;
-      });
-      return actif;
-    }
-    if (tick()) setInterval(tick, 30000);
-  };
-  window.applyFormationOffer();
 
   /* ---------- Année du pied de page ---------- */
   document.querySelectorAll("[data-year]").forEach(function (el) { el.textContent = new Date().getFullYear(); });
